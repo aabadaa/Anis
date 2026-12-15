@@ -14,14 +14,15 @@ class AppLanguageTest {
 
     @Test
     fun `reads stored tags`() {
-        assertThat(AppLanguage.fromTag("ar-u-nu-arab")).isEqualTo(AppLanguage.ARABIC)
+        assertThat(AppLanguage.fromTag("ar-u-nu-latn")).isEqualTo(AppLanguage.ARABIC)
+        assertThat(AppLanguage.fromTag("ar-SA")).isEqualTo(AppLanguage.ARABIC)
         assertThat(AppLanguage.fromTag("en")).isEqualTo(AppLanguage.ENGLISH)
         assertThat(AppLanguage.fromTag("en-US")).isEqualTo(AppLanguage.ENGLISH)
     }
 
     @Test
-    fun `Arabic uses Arabic-Indic digits`() {
+    fun `Arabic uses Western digits`() {
         val locale = java.util.Locale.forLanguageTag(AppLanguage.ARABIC.tag)
-        assertThat(String.format(locale, "%d", 33)).isEqualTo("٣٣")
+        assertThat(String.format(locale, "%d", 33)).isEqualTo("33")
     }
 }

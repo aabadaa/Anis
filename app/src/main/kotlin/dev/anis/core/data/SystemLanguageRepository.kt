@@ -27,9 +27,13 @@ class SystemLanguageRepository(private val context: Context) : LanguageRepositor
         }
     }
 
-    /** Arabic on first launch, whatever the watch's language. */
+    /**
+     * Arabic on first launch, whatever the watch's language. Also rewrites an older or foreign tag
+     * for the same language (such as "ar-u-nu-arab" or "ar-SA") so the digits are always Western.
+     */
     fun applyDefaultIfUnset() {
-        if (storedTag(context).isNullOrEmpty()) setLanguage(AppLanguage.DEFAULT)
+        val language = language
+        if (storedTag(context) != language.tag) setLanguage(language)
     }
 
     companion object {

@@ -24,16 +24,16 @@ Each counter SHALL draw its misbaha in its own stone: amber for morning adhkar, 
 - **THEN** its beads are lapis
 
 ### Requirement: Numbers follow the interface language
-Counts, positions and targets SHALL use the digits of the interface language, the same on every screen: Arabic-Indic digits (٣٣) in Arabic whatever the region, Western digits (33) in English.
+Counts, positions and targets SHALL use Western digits (33) in both Arabic and English, whatever the region, the same on every screen.
 
 #### Scenario: Arabic (Saudi Arabia)
-- **GIVEN** the interface language is Arabic and the tasbih count is 21
+- **GIVEN** the interface language is Arabic, the watch's region is Saudi Arabia and the tasbih count is 21
 - **WHEN** the tasbih opens
-- **THEN** the count shows ٢١, as do the home card and the dhikr picker
+- **THEN** the count shows 21, as do the home card and the dhikr picker
 
 #### Scenario: Arabic counter
 - **WHEN** a dhikr is counted to 3 of 33 in Arabic
-- **THEN** the counter shows ٣ / ٣٣
+- **THEN** the counter shows 3 / 33
 
 ### Requirement: Freely licensed fonts and drawn ornaments
 Bundled fonts SHALL be under the SIL Open Font License with their licence texts in the app's assets, and ornaments (stars, medallions, beads, icons) SHALL be drawn from geometry rather than image files.

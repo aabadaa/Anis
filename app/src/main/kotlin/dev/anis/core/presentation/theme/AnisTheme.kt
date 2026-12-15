@@ -29,8 +29,8 @@ fun AnisTheme(content: @Composable () -> Unit) {
 internal fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
 /**
- * [value] in the digits of the interface language: Arabic-Indic (٣٣) in Arabic, Western (33) in
- * English, the same as the numbers formatted by the string resources.
+ * [value] formatted by the interface locale, like the numbers in the string resources. Both
+ * languages use Western digits (33): Arabic is `ar-u-nu-latn`.
  */
 @Composable
 @ReadOnlyComposable

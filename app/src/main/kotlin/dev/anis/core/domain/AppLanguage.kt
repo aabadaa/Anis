@@ -2,8 +2,8 @@ package dev.anis.core.domain
 
 /** The interface languages of Anis. Arabic is the default, whatever the watch's language. */
 enum class AppLanguage(val tag: String) {
-    /** Arabic with Arabic-Indic digits (٣٣) whatever the region. */
-    ARABIC("ar-u-nu-arab"),
+    /** Arabic with Western digits (33) whatever the region: the person prefers them. */
+    ARABIC("ar-u-nu-latn"),
     ENGLISH("en"),
     ;
 
