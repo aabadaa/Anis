@@ -1,0 +1,175 @@
+# Anis · أنيس
+
+**Anis** (أنيس) means a companion who brings comfort: a dhikr companion that stays on your wrist.
+It is an open-source tasbih and adhkar counter for **Wear OS**, built first for **Galaxy Watch**.
+Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers on watches that support hand gestures.
+
+<p align="center">
+  <img src="docs/mockups/home.png" width="190" alt="Home screen mockup">
+  <img src="docs/mockups/session.png" width="190" alt="Morning adhkar list mockup">
+  <img src="docs/mockups/counter.png" width="190" alt="Counter screen mockup">
+  <img src="docs/mockups/tasbih.png" width="190" alt="Free tasbih screen mockup">
+</p>
+
+> **These are design mockups, not screenshots.** Version 0.1 hasn't been run on a watch yet.
+> Real screenshots will replace them once it has.
+
+## Features
+
+- **Morning and evening adhkar** (أذكار الصباح والمساء): 34 adhkar from *Hisn al-Muslim*, each with its repeat count.
+  Today's progress is saved and starts again on a new day.
+- **One dhikr at a time:** a ring fills up to the target and the watch vibrates when it's reached,
+  then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
+- **Free tasbih:** pick the dhikr (سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، اللهم صلِّ على محمد and more), and choose how often it buzzes: every 7, 10, 33, 99, 100 or 1000 counts, or never. Each dhikr keeps its own count and its own choice, and a reset needs two taps.
+- **Hands-free counting:** tap, bezel, crown or double pinch (see below).
+- **Arabic and English** interface. The adhkar are always shown in Arabic.
+- **Settings:** vibration on or off, and moving on automatically when a dhikr is done.
+- Works on its own, with no phone app needed.
+
+## How counting works
+
+| Input | What it does |
+| --- | --- |
+| Tap anywhere on the counter | Counts one |
+| Bezel or crown, one click clockwise | Counts one |
+| Bezel or crown, one click anticlockwise | Takes one back |
+| Double pinch (thumb and index finger, twice) | Counts one |
+
+All inputs go through one composable, [`CounterSurface`](app/src/main/kotlin/dev/anis/input/CounterSurface.kt),
+so new input methods plug in at one place.
+
+### About the pinch
+
+The double pinch uses the one-handed gesture API from **Compose for Wear OS 1.7** (`Modifier.oneHandedGesture`).
+The system sends the watch's *primary action* gesture to the app, and on Pixel Watch that gesture is a double pinch.
+
+- It needs **Wear OS 7** (API 37) and a watch whose maker has turned on the Wear OS gesture framework.
+  Today that's **Pixel Watch 3 and newer**.
+- **Galaxy Watch:** the Galaxy Watch 8 runs Wear OS 7 (One UI 9 Watch), but Samsung hasn't said whether its double pinch
+  reaches this API. Testing that is the first job for this project (steps below).
+- On watches without it the pinch does nothing, and tap and bezel still work.
+- The counting screens keep the screen on, because the system doesn't send the gesture while the screen is off or dimmed.
+
+If Galaxy Watch doesn't send the pinch, the plan is our own pinch detector built on the watch's motion sensors
+(apps like Doublepoint's WowMouse already detect pinches this way on Galaxy Watches).
+
+## Try it
+
+### What you need
+
+- **Android Studio** (a recent version that supports Android Gradle plugin 9.5)
+- **Android SDK Platform 37** (Wear OS 7). Install it in Android Studio under *Settings → Languages & Frameworks → Android SDK*.
+- **JDK 17** or newer (Android Studio's bundled JDK is fine)
+- A **Wear OS watch** (Wear OS 3 or newer, so Galaxy Watch 4 and newer) or the **Wear OS emulator**
+
+### 1. Get the code
+
+```sh
+git clone https://github.com/aabadaa/anis.git
+cd anis
+```
+
+Open the folder in Android Studio and let Gradle sync.
+
+### 2a. Run it on the emulator
+
+1. In *Device Manager*, create a **Wear OS Large Round** device with an **API 37** (Wear OS 7) system image.
+2. Pick it and press **Run**, or:
+
+```sh
+./gradlew :app:installDebug
+```
+
+### 2b. Run it on a Galaxy Watch
+
+1. On the watch: *Settings → About watch → Software information*, then tap **Software version** five times to turn on developer options.
+2. In *Settings → Developer options*, turn on **ADB debugging** and **Wireless debugging**.
+3. Under *Wireless debugging*, tap **Pair new device** and note the IP address, port and pairing code. Then on your computer:
+
+```sh
+adb pair <watch-ip>:<pairing-port>     # enter the pairing code
+adb connect <watch-ip>:<debug-port>    # the port shown on the Wireless debugging screen
+./gradlew :app:installDebug
+```
+
+The watch and the computer need to be on the same Wi-Fi network.
+
+### 3. Check the pinch
+
+With the app open on a counter screen:
+
+```sh
+# What does this watch map the primary action to? "PrimaryAction": "DoublePinch" means the pinch will reach the app.
+adb shell cmd IWearGestureService get-supported-actions -readable
+
+# Is the app subscribed right now? An empty list means it isn't focused, or the watch thinks it's off your wrist.
+adb shell cmd IWearGestureService get-active-gestures -readable
+
+# Testing with the watch off your wrist or on the charger:
+adb shell cmd IWearGestureService override-constraints offbody-state
+
+# Simulate a double pinch (works on the emulator too):
+adb shell cmd IWearGestureService gesture DoublePinch
+
+# Put things back when you're done:
+adb shell cmd IWearGestureService override-constraints reset
+```
+
+If `get-supported-actions` returns nothing on a Galaxy Watch, that watch doesn't send the gesture to apps yet.
+
+## Project layout
+
+```
+app/src/main/
+├── assets/adhkar.json               adhkar text and counts (built by scripts/build_adhkar_asset.py)
+└── kotlin/dev/anis/
+    ├── data/                        Dhikr model, asset loader, DataStore for progress and settings
+    ├── input/CounterSurface.kt      tap, bezel/crown and pinch input in one place
+    ├── input/Haptics.kt             a tick per count, a pulse at the target
+    ├── ui/                          screens and navigation (Compose for Wear OS, Material 3)
+    └── AdhkarViewModel.kt
+scripts/
+├── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
+└── draw_mockups.py                  draws the mockups in docs/mockups
+```
+
+### Tech
+
+| | |
+| --- | --- |
+| Language | Kotlin 2.5 |
+| UI | Compose for Wear OS 1.7 (Material 3), Wear Compose Navigation |
+| Storage | Jetpack DataStore (Preferences) |
+| Build | Gradle 9.6, Android Gradle plugin 9.5 |
+| SDK | `compileSdk` 37, `minSdk` 30, `targetSdk` 36 |
+
+> Version 0.1 was written without a local Android build, so the first Gradle sync may need small fixes:
+> the gesture API's names (it's still in beta) and the AndroidX versions in `gradle/libs.versions.toml`.
+
+## Roadmap
+
+- [ ] Run on Galaxy Watch and Pixel Watch, and replace the mockups with real screenshots
+- [ ] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
+- [ ] Tile and watch-face complication
+- [ ] Prayer times (مواقيت الصلاة) with settings, using [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin),
+      the Kotlin version of the library [Miqat](https://github.com/HamzaSamirAmmar/miqat) uses on macOS
+- [ ] Phone companion app through the Wearable Data Layer
+
+## Contributing
+
+Issues and pull requests are welcome. To fix the text of a dhikr, please send the fix upstream to the
+[Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB), then rebuild the asset:
+
+```sh
+python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/main/assets/adhkar.json
+```
+
+## Credits
+
+- Adhkar text and counts: [Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB)
+  by Seen Arabic, MIT license (copy in [`app/src/main/assets/adhkar-LICENSE.txt`](app/src/main/assets/adhkar-LICENSE.txt)).
+  Sourced from *Hisn al-Muslim* by Sheikh Sa'id bin Ali bin Wahf Al-Qahtani.
+
+## License
+
+To be decided.

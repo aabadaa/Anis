@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أنيس</string>
+    <string name="morning">أذكار الصباح</string>
+    <string name="evening">أذكار المساء</string>
+    <string name="tasbih">التسبيح</string>
+    <string name="settings">الإعدادات</string>
+    <string name="progress_format">أُنجز %1$d من %2$d</string>
+    <string name="count_format">%1$d / %2$d</string>
+    <string name="position_format">%1$d / %2$d</string>
+    <string name="start">ابدأ</string>
+    <string name="continue_label">تابع</string>
+    <string name="start_over">البدء من جديد</string>
+    <string name="done_message">تقبّل الله</string>
+    <string name="back">رجوع</string>
+    <string name="count_action">عُدّ</string>
+    <string name="total_format">المجموع %1$d</string>
+    <string name="reset">تصفير</string>
+    <string name="reset_confirm">انقر مرة أخرى للتصفير</string>
+    <string name="haptics">الاهتزاز</string>
+    <string name="auto_advance">الانتقال للذكر التالي عند الانتهاء</string>
+    <string name="input_help">انقر، أو اضغط بإصبعيك مرتين، أو أدر الإطار للعد. أدره للخلف للتراجع.</string>
+    <string name="pinch_help">الضغط بالإصبعين يعمل في الساعات التي تدعم إيماءات اليد بنظام Wear OS 7.</string>
+    <string name="credits">نصوص الأذكار: قاعدة بيانات أذكار الصباح والمساء من Seen Arabic (رخصة MIT).</string>
+    <string name="choose_dhikr">اختر الذكر</string>
+    <string name="buzz_title">اهتزاز كل</string>
+    <string name="buzz_every_format">كل %1$d</string>
+    <string name="buzz_off">بلا اهتزاز</string>
+    <string name="off">إيقاف</string>
+    <string name="reset_confirm_short">اضغط مجددًا</string>
+    <string name="tasbih_home_format">%1$s · %2$d</string>
+    <plurals name="rounds_done">
+        <item quantity="zero">لم تكتمل أي دورة من %2$d</item>
+        <item quantity="one">دورة واحدة من %2$d</item>
+        <item quantity="two">دورتان من %2$d</item>
+        <item quantity="few">%1$d دورات من %2$d</item>
+        <item quantity="many">%1$d دورة من %2$d</item>
+        <item quantity="other">%1$d دورة من %2$d</item>
+    </plurals>
+</resources>
