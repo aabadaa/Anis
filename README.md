@@ -21,6 +21,8 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
   then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
 - **Free tasbih:** pick the dhikr (سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، اللهم صلِّ على محمد and more), and choose how often it buzzes: every 7, 10, 33, 99, 100 or 1000 counts, or never. Each dhikr keeps its own count and its own choice, and a reset needs two taps.
 - **Hands-free counting:** tap, bezel, crown or double pinch (see below).
+- **Stays with you while counting:** the screen stays on, and if it turns off when you lower your wrist,
+  the watch comes back to the counter, not the watch face (an Ongoing Activity; needs the notification permission).
 - **Arabic and English** interface. The adhkar are always shown in Arabic.
 - **Settings:** vibration on or off, and moving on automatically when a dhikr is done.
 - Works on its own, with no phone app needed.

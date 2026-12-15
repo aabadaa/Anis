@@ -2,6 +2,7 @@ package dev.anis
 
 import android.app.Application
 import dev.anis.core.di.coreDataModule
+import dev.anis.core.di.corePresentationModule
 import dev.anis.feature.adhkar.di.adhkarDataModule
 import dev.anis.feature.adhkar.di.adhkarPresentationModule
 import dev.anis.feature.home.di.homePresentationModule
@@ -20,6 +21,7 @@ class AnisApplication : Application() {
             modules(
                 // core
                 coreDataModule,
+                corePresentationModule,
                 // features
                 adhkarDataModule,
                 adhkarPresentationModule,

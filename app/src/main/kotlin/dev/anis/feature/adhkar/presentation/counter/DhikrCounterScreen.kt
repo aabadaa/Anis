@@ -24,8 +24,9 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.feature.adhkar.presentation.titleRes
 import dev.anis.core.presentation.CounterSurface
-import dev.anis.core.presentation.KeepScreenOn
+import dev.anis.core.presentation.CountingSession
 import dev.anis.core.presentation.ObserveAsEvents
 import dev.anis.core.presentation.rememberHaptics
 import org.koin.androidx.compose.koinViewModel
@@ -61,7 +62,7 @@ fun DhikrCounterScreen(
     state: DhikrCounterState,
     onAction: (DhikrCounterAction) -> Unit,
 ) {
-    KeepScreenOn()
+    CountingSession(label = stringResource(state.progress.session.titleRes()))
 
     if (state.finished) {
         FinishedContent(onClose = { onAction(DhikrCounterAction.OnCloseClick) })

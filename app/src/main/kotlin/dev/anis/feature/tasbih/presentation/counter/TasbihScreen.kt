@@ -23,7 +23,7 @@ import androidx.wear.compose.material3.Text
 import dev.anis.R
 import dev.anis.core.presentation.ConfirmButton
 import dev.anis.core.presentation.CounterSurface
-import dev.anis.core.presentation.KeepScreenOn
+import dev.anis.core.presentation.CountingSession
 import dev.anis.core.presentation.ObserveAsEvents
 import dev.anis.core.presentation.rememberHaptics
 import dev.anis.feature.tasbih.domain.TasbihState
@@ -65,7 +65,7 @@ fun TasbihScreen(
     state: TasbihState,
     onAction: (TasbihAction) -> Unit,
 ) {
-    KeepScreenOn()
+    CountingSession(label = stringResource(R.string.tasbih))
     // Full at the end of a round, then it starts again from empty. Read through State so the
     // ring redraws on every count.
     val ringProgress by rememberUpdatedState(
