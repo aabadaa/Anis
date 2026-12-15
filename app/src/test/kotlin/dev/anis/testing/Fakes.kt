@@ -1,0 +1,81 @@
+package dev.anis.testing
+
+import dev.anis.core.domain.Settings
+import dev.anis.core.domain.SettingsRepository
+import dev.anis.feature.adhkar.domain.AdhkarRepository
+import dev.anis.feature.adhkar.domain.Dhikr
+import dev.anis.feature.adhkar.domain.Period
+import dev.anis.feature.adhkar.domain.Session
+import dev.anis.feature.adhkar.domain.SessionProgressRepository
+import dev.anis.feature.tasbih.domain.TasbihRepository
+import dev.anis.feature.tasbih.domain.TasbihState
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+
+fun dhikr(id: Int, count: Int, period: Period = Period.BOTH) = Dhikr(id, "dhikr $id", count, period)
+
+class FakeAdhkarRepository(private val adhkar: List<Dhikr>) : AdhkarRepository {
+    override suspend fun forSession(session: Session): List<Dhikr> = adhkar.filter(session::includes)
+}
+
+/**
+ * Stores counts in memory. With [holdEmissions] on, writes are kept but not emitted until
+ * [publish], like a store that is slower than the person counting.
+ */
+class FakeSessionProgressRepository : SessionProgressRepository {
+    private val stored = mutableMapOf<Session, Map<Int, Int>>()
+    private val emitted = MutableStateFlow<Map<Session, Map<Int, Int>>>(emptyMap())
+    var holdEmissions = false
+
+    override fun counts(session: Session): Flow<Map<Int, Int>> = emitted.map { it[session].orEmpty() }
+
+    override suspend fun updateCount(session: Session, id: Int, target: Int, change: Int): Int {
+        val counts = stored[session].orEmpty()
+        val result = ((counts[id] ?: 0) + change).coerceIn(0, target)
+        stored[session] = counts + (id to result)
+        if (!holdEmissions) publish()
+        return result
+    }
+
+    override suspend fun reset(session: Session) {
+        stored.remove(session)
+        publish()
+    }
+
+    fun publish() {
+        emitted.value = stored.toMap()
+    }
+
+    fun stored(session: Session): Map<Int, Int> = stored[session].orEmpty()
+
+    fun set(session: Session, counts: Map<Int, Int>) {
+        stored[session] = counts
+        publish()
+    }
+}
+
+class FakeSettingsRepository(initial: Settings = Settings()) : SettingsRepository {
+    private val flow = MutableStateFlow(initial)
+    override val settings: Flow<Settings> = flow
+    override suspend fun setHaptics(enabled: Boolean) = flow.update { it.copy(haptics = enabled) }
+    override suspend fun setAutoAdvance(enabled: Boolean) = flow.update { it.copy(autoAdvance = enabled) }
+}
+
+class FakeTasbihRepository(initial: TasbihState = TasbihState()) : TasbihRepository {
+    val flow = MutableStateFlow(initial)
+    override val state: Flow<TasbihState> = flow
+
+    override suspend fun change(change: Int) = flow.update { current ->
+        if (change < 0 && current.count == 0) return@update current
+        current.copy(
+            counts = current.counts + (current.phraseId to (current.count + change).coerceAtLeast(0)),
+            total = (current.total + change).coerceAtLeast(0),
+        )
+    }
+
+    override suspend fun reset() = flow.update { it.copy(counts = it.counts - it.phraseId) }
+    override suspend fun selectPhrase(id: Int) = flow.update { it.copy(phraseId = id) }
+    override suspend fun setTarget(target: Int) = flow.update { it.copy(targets = it.targets + (it.phraseId to target)) }
+}

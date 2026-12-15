@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Anis is a standalone Wear OS app (Kotlin, Compose for Wear OS, package dev.anis, minSdk 30).
+  Architecture: one :app module with feature-based packages. Each feature
+  (dev.anis.feature.<name>) has domain / data / presentation / di packages; shared
+  code lives in dev.anis.core.<layer>. Domain is plain Kotlin: models and repository
+  interfaces, no Android imports. Data implements domain interfaces. Presentation is
+  MVI: <Screen>State, <Screen>Action, <Screen>Event, <Screen>ViewModel, a <Screen>Root
+  composable that gets its ViewModel with koinViewModel(), and a stateless <Screen>Screen.
+  Dependency injection is Koin: one module per feature layer named <feature><Layer>Module
+  (singleOf / viewModelOf), all assembled in AnisApplication.
+  Follow SOLID and KISS: no use-case classes, extra modules or abstractions unless the
+  logic is shared or tested on its own.
+  Saved user data (DataStore "adhkar_progress" keys) must survive every update.
+  Commits carry no AI co-author or attribution lines.
+
+rules:
+  proposal:
+    - State what is out of scope
+  tasks:
+    - Each task names how it is verified (unit test, ./gradlew build, or an emulator check)

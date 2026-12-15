@@ -34,7 +34,7 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
 | Bezel or crown, one click anticlockwise | Takes one back |
 | Double pinch (thumb and index finger, twice) | Counts one |
 
-All inputs go through one composable, [`CounterSurface`](app/src/main/kotlin/dev/anis/input/CounterSurface.kt),
+All inputs go through one composable, [`CounterSurface`](app/src/main/kotlin/dev/anis/core/presentation/CounterSurface.kt),
 so new input methods plug in at one place.
 
 ### About the pinch
@@ -122,13 +122,43 @@ If `get-supported-actions` returns nothing on a Galaxy Watch, that watch doesn't
 app/src/main/
 ├── assets/adhkar.json               adhkar text and counts (built by scripts/build_adhkar_asset.py)
 └── kotlin/dev/anis/
-    ├── data/                        Dhikr model, asset loader, DataStore for progress and settings
-    ├── input/CounterSurface.kt      tap, bezel/crown and pinch input in one place
-    ├── input/Haptics.kt             a tick per count, a pulse at the target
-    ├── ui/                          screens and navigation (Compose for Wear OS, Material 3)
-    └── AdhkarViewModel.kt
+    ├── AnisApplication.kt           starts Koin with every module
+    ├── navigation/                  the Wear nav host and routes
+    ├── core/
+    │   ├── domain/                  settings, count results
+    │   ├── data/                    the DataStore file, count encoding, settings repository
+    │   ├── presentation/            CounterSurface (tap, bezel/crown, pinch), haptics, shared composables
+    │   └── di/
+    └── feature/
+        ├── adhkar/                  morning and evening sessions and the dhikr counter
+        ├── tasbih/                  free tasbih counter and its pickers
+        ├── home/
+        └── settings/
+            (each feature: domain/ → data/ → presentation/, plus di/)
+app/src/test/                        unit tests (JUnit 5, AssertK, Turbine, fakes)
+openspec/                            behaviour specs and change proposals (OpenSpec)
 scripts/
 └── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
+```
+
+### Architecture
+
+Clean architecture in feature packages inside one `:app` module. `domain` is plain Kotlin (models and
+repository interfaces), `data` implements it, and `presentation` is MVI: each screen has a `State`,
+`Action`, optional `Event`, a ViewModel, a `Root` composable that gets the ViewModel from Koin
+(`koinViewModel()`), and a stateless `Screen`. Koin modules are named `<feature><Layer>Module` and
+assembled in `AnisApplication`.
+
+### Specs
+
+Behaviour is written down with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in `openspec/specs/`.
+Propose a change before coding it:
+
+```sh
+npm install -g @fission-ai/openspec@latest
+openspec new change <name>        # write proposal, specs, design, tasks
+openspec validate <name> --strict
+openspec archive <name>           # after it ships, merges its specs into openspec/specs/
 ```
 
 ### Tech
@@ -138,6 +168,8 @@ scripts/
 | Language | Kotlin 2.5 |
 | UI | Compose for Wear OS 1.7 (Material 3), Wear Compose Navigation |
 | Storage | Jetpack DataStore (Preferences) |
+| DI | Koin 4.2 |
+| Tests | JUnit 5, AssertK, Turbine, kotlinx-coroutines-test |
 | Build | Gradle 9.6, Android Gradle plugin 9.5 |
 | SDK | `compileSdk` 37, `minSdk` 30, `targetSdk` 36 |
 
