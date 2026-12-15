@@ -1,6 +1,8 @@
 package dev.anis
 
 import android.app.Application
+import android.content.Context
+import dev.anis.core.data.SystemLanguageRepository
 import dev.anis.core.di.coreDataModule
 import dev.anis.core.di.corePresentationModule
 import dev.anis.feature.adhkar.di.adhkarDataModule
@@ -13,6 +15,10 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
 class AnisApplication : Application() {
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(SystemLanguageRepository.localized(base))
+    }
 
     override fun onCreate() {
         super.onCreate()

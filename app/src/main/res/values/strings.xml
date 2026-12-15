@@ -17,6 +17,9 @@
     <string name="total_format">Total %1$d</string>
     <string name="reset">Reset</string>
     <string name="reset_confirm">Tap again to reset</string>
+    <string name="language">Language</string>
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_english" translatable="false">English</string>
     <string name="haptics">Vibration</string>
     <string name="auto_advance">Move on when a dhikr is done</string>
     <string name="input_help">Tap, double pinch or turn the bezel to count. Turn it back to undo.</string>

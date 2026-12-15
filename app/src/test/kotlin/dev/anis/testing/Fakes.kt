@@ -1,5 +1,7 @@
 package dev.anis.testing
 
+import dev.anis.core.domain.AppLanguage
+import dev.anis.core.domain.LanguageRepository
 import dev.anis.core.domain.Settings
 import dev.anis.core.domain.SettingsRepository
 import dev.anis.feature.adhkar.domain.AdhkarRepository
@@ -80,4 +82,11 @@ class FakeTasbihRepository(initial: TasbihState = TasbihState()) : TasbihReposit
     override suspend fun reset() = flow.update { it.copy(counts = it.counts - it.phraseId) }
     override suspend fun selectPhrase(id: Int) = flow.update { it.copy(phraseId = id) }
     override suspend fun setTarget(target: Int) = flow.update { it.copy(targets = it.targets + (it.phraseId to target)) }
+}
+
+class FakeLanguageRepository(private var chosen: AppLanguage = AppLanguage.DEFAULT) : LanguageRepository {
+    override val language: AppLanguage get() = chosen
+    override fun setLanguage(language: AppLanguage) {
+        chosen = language
+    }
 }

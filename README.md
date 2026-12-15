@@ -32,7 +32,7 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
 - **Hands-free counting:** tap, bezel, crown or double pinch (see below).
 - **Stays with you while counting:** the screen stays on, and if it turns off when you lower your wrist,
   the watch comes back to the counter, not the watch face (an Ongoing Activity; needs the notification permission).
-- **Arabic and English** interface. The adhkar are always shown in Arabic.
+- **Arabic and English** interface. Anis opens in Arabic, with Arabic-Indic digits, whatever the watch's language; switch under Settings → Language. The adhkar are always shown in Arabic.
 - **Settings:** vibration on or off, and moving on automatically when a dhikr is done.
 - Works on its own, with no phone app needed.
 

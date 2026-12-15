@@ -1,5 +1,7 @@
 package dev.anis.feature.settings.presentation
 
+import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,6 +20,7 @@ import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SwitchButton
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.domain.AppLanguage
 import dev.anis.core.domain.Settings
 import dev.anis.core.presentation.AnisCard
 import dev.anis.core.presentation.anisSwitchColors
@@ -34,12 +37,26 @@ fun SettingsRoot(
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
-    SettingsScreen(state = settings, onAction = viewModel::onAction, onOpenPinchSensitivity = onOpenPinchSensitivity)
+    val language by viewModel.language.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current
+    SettingsScreen(
+        state = settings,
+        language = language,
+        onAction = { action ->
+            viewModel.onAction(action)
+            // From Android 13 the system recreates the activity for a new language.
+            if (action is SettingsAction.OnLanguageChange && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                activity?.recreate()
+            }
+        },
+        onOpenPinchSensitivity = onOpenPinchSensitivity,
+    )
 }
 
 @Composable
 fun SettingsScreen(
     state: Settings,
+    language: AppLanguage,
     onAction: (SettingsAction) -> Unit,
     onOpenPinchSensitivity: () -> Unit,
 ) {
@@ -49,6 +66,14 @@ fun SettingsScreen(
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             item {
                 OrnateHeader(stringResource(R.string.settings), emblem = EmblemKind.STAR_GEAR)
+            }
+            item {
+                AnisCard(
+                    onClick = { onAction(SettingsAction.OnLanguageChange(language.other)) },
+                    frame = AnisColors.GoldFrameSoft,
+                    label = { Text(stringResource(R.string.language)) },
+                    secondaryLabel = { Text(stringResource(language.nameRes())) },
+                )
             }
             item {
                 SwitchButton(
@@ -100,6 +125,12 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/** The language's name in its own script, the same in either interface language. */
+private fun AppLanguage.nameRes(): Int = when (this) {
+    AppLanguage.ARABIC -> R.string.language_arabic
+    AppLanguage.ENGLISH -> R.string.language_english
 }
 
 @Composable
