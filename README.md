@@ -2,7 +2,7 @@
 
 **Anis** (أنيس) means a companion who brings comfort: a dhikr companion that stays on your wrist.
 It is an open-source tasbih and adhkar counter for **Wear OS**, built first for **Galaxy Watch**.
-Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers on watches that support hand gestures.
+Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers.
 
 <p align="center">
   <img src="docs/mockups/home.png" width="190" alt="Home screen">
@@ -46,13 +46,12 @@ The system sends the watch's *primary action* gesture to the app, and on Pixel W
 
 - It needs **Wear OS 7** (API 37) and a watch whose maker has turned on the Wear OS gesture framework.
   Today that's **Pixel Watch 3 and newer**.
-- **Galaxy Watch:** the Galaxy Watch 8 runs Wear OS 7 (One UI 9 Watch), but Samsung hasn't said whether its double pinch
-  reaches this API. Testing that is the first job for this project (steps below).
-- On watches without it the pinch does nothing, and tap and bezel still work.
+- **Galaxy Watch and other watches without it:** Anis detects the double pinch itself from the motion sensors
+  (`DoublePinchDetector`). Each pinch sends a short jolt through the wrist; two jolts 100 to 500 ms apart, while the
+  wrist isn't turning, count one. The accelerometer and gyroscope run only while a counting screen is open, and stop
+  as soon as the system reports its own gesture, so a pinch never counts twice. Nothing to turn on.
+  Samsung's own pinch service is closed to other apps, which is why Anis doesn't use it.
 - The counting screens keep the screen on, because the system doesn't send the gesture while the screen is off or dimmed.
-
-If Galaxy Watch doesn't send the pinch, the plan is our own pinch detector built on the watch's motion sensors
-(apps like Doublepoint's WowMouse already detect pinches this way on Galaxy Watches).
 
 ## Try it
 
@@ -128,7 +127,7 @@ app/src/main/
     ├── navigation/                  the Wear nav host and routes
     ├── core/
     │   ├── domain/                  settings, count results
-    │   ├── data/                    the DataStore file, count encoding, settings repository
+    │   ├── data/                    the DataStore file, count encoding, settings repository, motion pinch detector
     │   ├── presentation/            CounterSurface (tap, bezel/crown, pinch), haptics, shared composables
     │   └── di/
     └── feature/
@@ -180,8 +179,9 @@ openspec archive <name>           # after it ships, merges its specs into opensp
 
 ## Roadmap
 
-- [ ] Run on Galaxy Watch and Pixel Watch
-- [ ] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
+- [x] Run on Galaxy Watch
+- [ ] Run on Pixel Watch
+- [x] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
 - [ ] Tile and watch-face complication
 - [ ] Prayer times (مواقيت الصلاة) with settings, using [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin),
       the Kotlin version of the library [Miqat](https://github.com/HamzaSamirAmmar/miqat) uses on macOS

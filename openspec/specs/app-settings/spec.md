@@ -20,7 +20,7 @@ Settings SHALL offer a "Move on when a dhikr is done" switch, on by default, tha
 - **THEN** both switches are on
 
 ### Requirement: Help and credits
-Settings SHALL show how to count (tap, double pinch, bezel), which watches support the pinch, and the adhkar text credit.
+Settings SHALL show how to count (tap, double pinch, bezel), that double pinch uses the Wear OS 7 hand gestures or, on other watches such as Galaxy Watch, the motion sensors, and the adhkar text credit.
 
 #### Scenario: Credit shown
 - **WHEN** the person scrolls settings

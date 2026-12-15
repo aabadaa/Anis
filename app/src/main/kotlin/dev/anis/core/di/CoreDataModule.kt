@@ -1,7 +1,9 @@
 package dev.anis.core.di
 
 import dev.anis.core.data.DataStoreSettingsRepository
+import dev.anis.core.data.MotionPinchSensor
 import dev.anis.core.data.anisDataStore
+import dev.anis.core.domain.PinchSensor
 import dev.anis.core.domain.SettingsRepository
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.bind
@@ -11,4 +13,5 @@ import org.koin.dsl.module
 val coreDataModule = module {
     single { androidContext().anisDataStore }
     singleOf(::DataStoreSettingsRepository) { bind<SettingsRepository>() }
+    singleOf(::MotionPinchSensor) { bind<PinchSensor>() }
 }

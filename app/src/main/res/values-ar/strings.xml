@@ -20,7 +20,7 @@
     <string name="haptics">الاهتزاز</string>
     <string name="auto_advance">الانتقال للذكر التالي عند الانتهاء</string>
     <string name="input_help">انقر، أو اضغط بإصبعيك مرتين، أو أدر الإطار للعد. أدره للخلف للتراجع.</string>
-    <string name="pinch_help">الضغط بالإصبعين يعمل في الساعات التي تدعم إيماءات اليد بنظام Wear OS 7.</string>
+    <string name="pinch_help">الضغط بالإصبعين يستخدم إيماءات اليد في Wear OS 7، وفي الساعات الأخرى مثل Galaxy Watch يلتقطه أنيس بحساسات الحركة أثناء العد.</string>
     <string name="credits">نصوص الأذكار: قاعدة بيانات أذكار الصباح والمساء من Seen Arabic (رخصة MIT).</string>
     <string name="choose_dhikr">اختر الذكر</string>
     <string name="buzz_title">اهتزاز كل</string>

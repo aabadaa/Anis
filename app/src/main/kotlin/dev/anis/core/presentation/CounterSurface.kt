@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -17,12 +19,17 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.semantics.Role
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureAction
 import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickIndicator
 import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickIndicatorState
 import androidx.wear.compose.material3.onehandedgesture.oneHandedGesture
 import androidx.wear.compose.material3.onehandedgesture.rememberOneHandedGestureConfiguration
+import dev.anis.core.domain.PinchSensor
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 /**
  * The whole counting area of a screen. One count comes from any of:
@@ -31,7 +38,8 @@ import kotlinx.coroutines.launch
  *   on watches whose maker has turned the gesture framework on; elsewhere it does nothing),
  * - one click of the bezel or crown clockwise. Anticlockwise takes one back through [onUndo].
  *
- * Every input goes through [onCount], so a future sensor-based pinch detector can plug in here.
+ * - a double pinch noticed by the motion sensors, on watches without that gesture framework
+ *   (such as Galaxy Watch). The sensors run only while the screen is resumed.
  *
  * [content] gets a `hint` wrapper: put the big number inside it, and it briefly shows the animated
  * hand hint there when the pinch becomes available.
@@ -56,6 +64,20 @@ fun CounterSurface(
     val rotary = remember { RotaryStepper() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
+    // Watches without the gesture framework (such as Galaxy Watch) get the pinch from the motion
+    // sensors instead, but only while the screen is in front. It stops once the framework says
+    // its own gesture is available, so a pinch never counts twice.
+    val pinchSensor = koinInject<PinchSensor>()
+    var platformGesture by remember { mutableStateOf(false) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(platformGesture, lifecycle) {
+        if (!platformGesture) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                pinchSensor.doublePinches.collect { count() }
+            }
+        }
+    }
+
     Box(
         modifier = modifier
             .onRotaryScrollEvent { event ->
@@ -78,7 +100,10 @@ fun CounterSurface(
                 gestureConfiguration = gestureConfig,
                 interactionSource = interactionSource,
                 onGestureLabel = gestureLabel,
-                onGestureAvailable = { scope.launch { indicatorState.showIndicator() } },
+                onGestureAvailable = {
+                    platformGesture = true
+                    scope.launch { indicatorState.showIndicator() }
+                },
                 onGesture = { count() },
             ),
         contentAlignment = Alignment.Center,
