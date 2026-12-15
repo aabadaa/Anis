@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A ring of prayer beads: the monochrome icon of the ongoing counting notification. -->
+<!-- An 8-point star with a jewel at its heart: the monochrome icon of the ongoing counting notification. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M12,2.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M18.7,5.3m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M21.5,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M18.7,18.7m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M12,21.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M5.3,18.7m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M2.5,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M5.3,5.3m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M12.000,1.000 L15.222,4.221 L19.778,4.222 L19.779,8.778 L23.000,12.000 L19.779,15.222 L19.778,19.778 L15.222,19.779 L12.000,23.000 L8.778,19.779 L4.222,19.778 L4.221,15.222 L1.000,12.000 L4.221,8.778 L4.222,4.222 L8.778,4.221 Z M12.000,3.400 L14.519,5.919 L18.081,5.919 L18.081,9.481 L20.600,12.000 L18.081,14.519 L18.081,18.081 L14.519,18.081 L12.000,20.600 L9.481,18.081 L5.919,18.081 L5.919,14.519 L3.400,12.000 L5.919,9.481 L5.919,5.919 L9.481,5.919 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12.000,7.600 L13.289,8.889 L15.111,8.889 L15.111,10.711 L16.400,12.000 L15.111,13.289 L15.111,15.111 L13.289,15.111 L12.000,16.400 L10.711,15.111 L8.889,15.111 L8.889,13.289 L7.600,12.000 L8.889,10.711 L8.889,8.889 L10.711,8.889 Z" />
 </vector>

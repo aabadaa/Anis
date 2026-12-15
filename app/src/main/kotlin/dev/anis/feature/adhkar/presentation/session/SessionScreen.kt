@@ -10,14 +10,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.itemsIndexed
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
-import androidx.wear.compose.material3.Button
-import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.EdgeButton
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.presentation.AnisCard
 import dev.anis.core.presentation.ConfirmButton
+import dev.anis.core.presentation.ornament.BadgeState
+import dev.anis.core.presentation.ornament.OrnateHeader
+import dev.anis.core.presentation.ornament.StarBadge
+import dev.anis.core.presentation.theme.AnisColors
+import dev.anis.core.presentation.theme.AnisType
+import dev.anis.core.presentation.theme.anisGoldButtonColors
+import dev.anis.core.presentation.theme.localizedNumber
+import dev.anis.feature.adhkar.presentation.emblem
 import dev.anis.feature.adhkar.presentation.titleRes
 import org.koin.androidx.compose.koinViewModel
 
@@ -39,7 +45,10 @@ fun SessionRoot(
     )
 }
 
-/** The list of a session's adhkar with today's counts. Tap one to count it, or Continue. */
+/**
+ * The list of a session's adhkar with today's counts. Each has its number in a khatam: gold with
+ * a tick when done, outlined in gold for the one to count next. Tap one to count it, or Continue.
+ */
 @Composable
 fun SessionScreen(
     state: SessionState,
@@ -51,26 +60,57 @@ fun SessionScreen(
     ScreenScaffold(
         scrollState = listState,
         edgeButton = {
-            EdgeButton(onClick = { onAction(SessionAction.OnContinueClick) }) {
+            EdgeButton(
+                onClick = { onAction(SessionAction.OnContinueClick) },
+                colors = anisGoldButtonColors(),
+            ) {
                 Text(stringResource(if (progress.started) R.string.continue_label else R.string.start))
             }
         },
     ) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             item {
-                ListHeader { Text(stringResource(progress.session.titleRes())) }
+                OrnateHeader(
+                    title = stringResource(progress.session.titleRes()),
+                    emblem = progress.session.emblem,
+                    subtitle = if (progress.loaded) {
+                        stringResource(R.string.progress_format, progress.doneCount, progress.adhkar.size)
+                    } else {
+                        null
+                    },
+                )
             }
             itemsIndexed(progress.adhkar, key = { _, dhikr -> dhikr.id }) { index, dhikr ->
                 val done = progress.isDone(dhikr)
-                Button(
+                val current = !done && index == progress.firstOpenIndex
+                AnisCard(
                     onClick = { onAction(SessionAction.OnDhikrClick(index)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = if (done) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
+                    frame = if (current) AnisColors.GoldFrameStrong else AnisColors.GoldFrameSoft,
+                    icon = {
+                        StarBadge(
+                            number = localizedNumber(index + 1),
+                            state = when {
+                                done -> BadgeState.DONE
+                                current -> BadgeState.CURRENT
+                                else -> BadgeState.OPEN
+                            },
+                        )
+                    },
                     secondaryLabel = {
-                        Text(stringResource(R.string.count_format, progress.countOf(dhikr), dhikr.count))
+                        Text(
+                            text = stringResource(R.string.count_format, progress.countOf(dhikr), dhikr.count),
+                            color = if (done) AnisColors.Gold else AnisColors.Parchment,
+                            maxLines = 1,
+                        )
                     },
                     label = {
-                        Text(dhikr.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            text = dhikr.text,
+                            style = AnisType.DhikrInList,
+                            color = if (done) AnisColors.Parchment else AnisColors.Ivory,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     },
                 )
             }

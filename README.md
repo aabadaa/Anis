@@ -10,15 +10,24 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
   <img src="docs/mockups/counter.png" width="190" alt="Counter screen">
   <img src="docs/mockups/tasbih.png" width="190" alt="Free tasbih screen">
 </p>
+<p align="center">
+  <img src="docs/mockups/ar-home.png" width="190" alt="الشاشة الرئيسية">
+  <img src="docs/mockups/ar-counter.png" width="190" alt="عدّاد الأذكار">
+  <img src="docs/mockups/ar-tasbih.png" width="190" alt="التسبيح">
+  <img src="docs/mockups/ar-done.png" width="190" alt="تقبّل الله">
+</p>
 
-> Screenshots from the Wear OS emulator (Small Round, API 37). Version 0.1 hasn't been run on a real watch yet.
+> Screenshots from the Wear OS emulator (Small Round, API 37), in English and Arabic.
 
 ## Features
 
 - **Morning and evening adhkar** (أذكار الصباح والمساء): 34 adhkar from *Hisn al-Muslim*, each with its repeat count.
   Today's progress is saved and starts again on a new day.
-- **One dhikr at a time:** a ring fills up to the target and the watch vibrates when it's reached,
+- **One dhikr at a time:** a misbaha of beads fills up to the target and the watch vibrates when it's reached,
   then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
+- **An Islamic look made for a small round screen:** an illuminated design at night, with a black screen,
+  gold, and a misbaha in amber for the morning, lapis for the evening and emerald for the tasbih.
+  The adhkar are set in Amiri and titles in Noto Kufi Arabic, and the stars, medallions and beads are drawn in code.
 - **Free tasbih:** pick the dhikr (سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، اللهم صلِّ على محمد and more), and choose how often it buzzes: every 7, 10, 33, 99, 100 or 1000 counts, or never. Each dhikr keeps its own count and its own choice, and a reset needs two taps.
 - **Hands-free counting:** tap, bezel, crown or double pinch (see below).
 - **Stays with you while counting:** the screen stays on, and if it turns off when you lower your wrist,
@@ -129,6 +138,8 @@ app/src/main/
     │   ├── domain/                  settings, count results
     │   ├── data/                    the DataStore file, count encoding, settings repository, motion pinch detector
     │   ├── presentation/            CounterSurface (tap, bezel/crown, pinch), haptics, shared composables
+    │   │   ├── theme/               colours, fonts and type scale (AnisTheme)
+    │   │   └── ornament/            drawn stars, medallions, emblems and the misbaha ring
     │   └── di/
     └── feature/
         ├── adhkar/                  morning and evening sessions and the dhikr counter
@@ -139,7 +150,8 @@ app/src/main/
 app/src/test/                        unit tests (JUnit 5, AssertK, Turbine, fakes)
 openspec/                            behaviour specs and change proposals (OpenSpec)
 scripts/
-└── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
+├── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
+└── draw_icons.py                    redraws the launcher and notification icons
 ```
 
 ### Architecture
@@ -201,6 +213,10 @@ python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/ma
 - Adhkar text and counts: [Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB)
   by Seen Arabic, MIT license (copy in [`app/src/main/assets/adhkar-LICENSE.txt`](app/src/main/assets/adhkar-LICENSE.txt)).
   Sourced from *Hisn al-Muslim* by Sheikh Sa'id bin Ali bin Wahf Al-Qahtani.
+- Fonts, all under the [SIL Open Font License 1.1](https://openfontlicense.org):
+  [Amiri](https://github.com/aliftype/amiri) and [Noto Kufi Arabic](https://github.com/notofonts/arabic)
+  in the app (licences in [`app/src/main/assets`](app/src/main/assets)), and
+  [Reem Kufi](https://github.com/aliftype/reem-kufi) for the name in the app icon, drawn as outlines.
 
 ## License
 

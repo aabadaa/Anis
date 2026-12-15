@@ -2,10 +2,10 @@ package dev.anis.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.wear.compose.material3.AppScaffold
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import dev.anis.core.presentation.theme.AnisTheme
 import dev.anis.feature.adhkar.domain.Session
 import dev.anis.feature.adhkar.presentation.AdhkarNavArgs
 import dev.anis.feature.adhkar.presentation.counter.DhikrCounterRoot
@@ -32,7 +32,7 @@ private object Routes {
 
 @Composable
 fun AnisApp() {
-    MaterialTheme {
+    AnisTheme {
         AppScaffold {
             val navController = rememberSwipeDismissableNavController()
             SwipeDismissableNavHost(navController = navController, startDestination = Routes.HOME) {

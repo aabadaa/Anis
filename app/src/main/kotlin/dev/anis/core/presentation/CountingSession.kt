@@ -20,12 +20,13 @@ import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
-import androidx.wear.compose.material3.FilledTonalButton
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.presentation.ornament.OrnateHeader
+import dev.anis.core.presentation.theme.AnisColors
+import dev.anis.core.presentation.theme.anisGoldButtonColors
 import org.koin.compose.koinInject
 
 /**
@@ -76,12 +77,13 @@ private fun NotificationRationale(onAllow: () -> Unit, onNotNow: () -> Unit) {
     val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
-            item { ListHeader { Text(stringResource(R.string.ongoing_why_title), textAlign = TextAlign.Center) } }
+            item { OrnateHeader(stringResource(R.string.ongoing_why_title)) }
             item {
                 Text(
                     text = stringResource(R.string.ongoing_why_text),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.bodySmall,
+                    color = AnisColors.Ivory,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -89,14 +91,19 @@ private fun NotificationRationale(onAllow: () -> Unit, onNotNow: () -> Unit) {
                 Button(
                     onClick = onAllow,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.ongoing_allow)) },
+                    colors = anisGoldButtonColors(),
+                    label = {
+                        Text(stringResource(R.string.ongoing_allow), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                    },
                 )
             }
             item {
-                FilledTonalButton(
+                AnisCard(
                     onClick = onNotNow,
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.ongoing_not_now)) },
+                    frame = AnisColors.GoldFrameSoft,
+                    label = {
+                        Text(stringResource(R.string.ongoing_not_now), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                    },
                 )
             }
         }

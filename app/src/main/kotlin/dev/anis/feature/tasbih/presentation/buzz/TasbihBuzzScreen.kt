@@ -1,23 +1,26 @@
 package dev.anis.feature.tasbih.presentation.buzz
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
-import androidx.wear.compose.material3.Button
-import androidx.wear.compose.material3.ButtonDefaults
-import androidx.wear.compose.material3.ListHeader
-import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.presentation.AnisCard
 import dev.anis.core.presentation.ObserveAsEvents
+import dev.anis.core.presentation.ornament.OrnateHeader
+import dev.anis.core.presentation.ornament.SmallStar
+import dev.anis.core.presentation.theme.AnisColors
+import dev.anis.core.presentation.theme.AnisType
+import dev.anis.core.presentation.theme.localizedNumber
 import dev.anis.feature.tasbih.domain.TasbihPhrases
 import dev.anis.feature.tasbih.domain.TasbihState
 import dev.anis.feature.tasbih.presentation.PickerEvent
@@ -48,24 +51,30 @@ fun TasbihBuzzScreen(
     ScreenScaffold(scrollState = listState) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             item {
-                ListHeader { Text(stringResource(R.string.buzz_title)) }
-            }
-            item {
-                Text(
-                    text = state.phrase.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                OrnateHeader(
+                    title = stringResource(R.string.buzz_title),
+                    subtitle = state.phrase.text,
+                    subtitleStyle = AnisType.Phrase,
                 )
             }
             items(TasbihPhrases.buzzChoices, key = { it }) { choice ->
                 val selected = choice == state.target
-                Button(
+                AnisCard(
                     onClick = { onAction(TasbihBuzzAction.OnChoiceClick(choice)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = if (selected) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors(),
-                    label = { Text(if (choice > 0) choice.toString() else stringResource(R.string.off)) },
+                    chosen = selected,
+                    frame = if (selected) AnisColors.GoldFrameStrong else AnisColors.GoldFrameSoft,
+                    icon = if (selected) {
+                        { SmallStar(Modifier.size(10.dp)) }
+                    } else {
+                        null
+                    },
+                    label = {
+                        Text(
+                            text = if (choice > 0) localizedNumber(choice) else stringResource(R.string.off),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                 )
             }
         }

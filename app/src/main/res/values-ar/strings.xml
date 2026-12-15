@@ -28,13 +28,16 @@
     <string name="buzz_off">بلا اهتزاز</string>
     <string name="off">إيقاف</string>
     <string name="reset_confirm_short">اضغط مجددًا</string>
-    <string name="tasbih_home_format">%1$s · %2$d</string>
+    <string name="tasbih_home_format">⁨%1$s⁩ · %2$d</string>
     <string name="ongoing_channel">عدّ جارٍ</string>
     <string name="ongoing_text">انقر لمتابعة العدّ</string>
     <string name="ongoing_why_title">البقاء على العدّاد</string>
     <string name="ongoing_why_text">عند خفض معصمك تنطفئ الشاشة، وبعد قليل تعود الساعة إلى واجهة الساعة. اسمح بالإشعارات ليُبقي أنيس إشعارًا صغيرًا صامتًا أثناء العدّ، فتعود الساعة إلى العدّاد. العدّ يعمل في الحالتين.</string>
     <string name="ongoing_allow">السماح</string>
     <string name="ongoing_not_now">ليس الآن</string>
+    <string name="done_subtitle_morning">اكتملت أذكار الصباح</string>
+    <string name="done_subtitle_evening">اكتملت أذكار المساء</string>
+    <string name="fonts_credit">الخطوط: أميري ونوتو كوفي العربي (رخصة SIL المفتوحة للخطوط).</string>
     <plurals name="rounds_done">
         <item quantity="zero">لم تكتمل أي دورة من %2$d</item>
         <item quantity="one">دورة واحدة من %2$d</item>

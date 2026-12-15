@@ -28,13 +28,17 @@
     <string name="buzz_off">Buzz off</string>
     <string name="off">Off</string>
     <string name="reset_confirm_short">Tap again</string>
-    <string name="tasbih_home_format">%1$s · %2$d</string>
+    <string name="tasbih_home_format">⁨%1$s⁩ · %2$d</string>
     <string name="ongoing_channel">Counting in progress</string>
     <string name="ongoing_text">Tap to continue counting</string>
     <string name="ongoing_why_title">Stay on the counter</string>
     <string name="ongoing_why_text">When you lower your wrist the screen turns off, and later the watch goes back to the watch face. Allow notifications and Anis keeps a small silent notification while you count, so the watch comes back to the counter. Counting works either way.</string>
     <string name="ongoing_allow">Allow</string>
     <string name="ongoing_not_now">Not now</string>
+    <string name="blessing" translatable="false">تقبّل الله</string>
+    <string name="done_subtitle_morning">May Allah accept it</string>
+    <string name="done_subtitle_evening">May Allah accept it</string>
+    <string name="fonts_credit">Fonts: Amiri and Noto Kufi Arabic (SIL Open Font License).</string>
     <plurals name="rounds_done">
         <item quantity="one">%1$d round of %2$d done</item>
         <item quantity="other">%1$d rounds of %2$d done</item>
