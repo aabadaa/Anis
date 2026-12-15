@@ -64,7 +64,31 @@ The system sends the watch's *primary action* gesture to the app, and on Pixel W
   Samsung's own pinch service is closed to other apps, which is why Anis doesn't use it.
 - The counting screens keep the screen on, because the system doesn't send the gesture while the screen is off or dimmed.
 
+## Install it on your watch
+
+You don't need Android Studio for this, only the APK and `adb`.
+
+1. Download `anis-<version>.apk` from the latest [release](https://github.com/aabadaa/anis/releases/latest).
+2. Install **adb**: the [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+   on a computer (or `brew install android-platform-tools` on a Mac).
+3. On the watch, turn on developer options: *Settings → About watch → Software information*, then tap
+   **Software version** five times.
+4. In *Settings → Developer options*, turn on **ADB debugging** and **Wireless debugging**. Keep the watch and the
+   computer on the same Wi-Fi.
+5. Under *Wireless debugging*, tap **Pair new device** and pair, then connect and install:
+
+```sh
+adb pair <watch-ip>:<pairing-port>     # enter the pairing code shown on the watch
+adb connect <watch-ip>:<debug-port>    # the port shown on the Wireless debugging screen
+adb install anis-<version>.apk
+```
+
+Anis then shows up in the watch's app list. To update, install the newer APK the same way; your progress stays.
+If you once installed Anis from Android Studio, uninstall it first (`adb uninstall dev.anis`), because a debug build
+is signed with a different key. You can turn ADB and Wireless debugging off again when you're done.
+
 ## Try it
+
 
 ### What you need
 
@@ -175,6 +199,26 @@ openspec new change <name>        # write proposal, specs, design, tasks
 openspec validate <name> --strict
 openspec archive <name>           # after it ships, merges its specs into openspec/specs/
 ```
+
+### Releases
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml) builds a signed APK and AAB on GitHub. Pushing a tag
+such as `v0.1.0` publishes them as a GitHub Release; running the workflow by hand from the *Actions* tab gives the
+files as a workflow artifact without a release. The version name comes from the tag and the version code from the
+run number, so each release installs as an update.
+
+The signing key never goes in the repo. The workflow reads it from these repository secrets
+(*Settings → Secrets and variables → Actions*):
+
+| Secret | Value |
+| --- | --- |
+| `ANIS_KEYSTORE_BASE64` | The release keystore, base64-encoded (`base64 -i anis-release.jks \| pbcopy` on a Mac) |
+| `ANIS_KEYSTORE_PASSWORD` | The keystore password |
+| `ANIS_KEY_ALIAS` | The key alias |
+| `ANIS_KEY_PASSWORD` | The key password |
+
+To sign a release build locally, set `ANIS_KEYSTORE_PATH` to the keystore file and the three password and alias
+variables, then run `./gradlew assembleRelease`. Without them the release build comes out unsigned.
 
 ### Tech
 
