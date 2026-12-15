@@ -6,11 +6,15 @@ Gives Anis its Islamic look on a small round watch: the night-illumination theme
 ## Requirements
 
 ### Requirement: Islamic visual style
-Every screen SHALL use the Anis theme: a black background, ivory text, illumination gold for titles, counts and main buttons, ink-emerald cards with a gold hairline, Amiri for adhkar and tasbih phrases, and Noto Kufi Arabic for titles and numbers. Every text colour SHALL have at least 4.5:1 contrast on its background.
+Every screen SHALL use the Anis theme: a black background, warm white text, bright illumination gold for titles, counts, icons and main buttons, ink-emerald cards with a clear gold frame, Amiri for adhkar and tasbih phrases, and Noto Kufi Arabic for titles and numbers, with labels in SemiBold. Every text colour SHALL have at least 7:1 contrast on its background so the screen reads in daylight. There SHALL be one theme, with no theme switch.
 
 #### Scenario: Home screen
 - **WHEN** the home screen opens
 - **THEN** the app's name shows in gold between two 8-point stars, and each card shows its drawn emblem inside a ring of today's progress
+
+#### Scenario: Daylight
+- **WHEN** the watch is read outdoors
+- **THEN** text, gold titles and card frames are bright on the black ground, with no light background
 
 ### Requirement: A stone for each misbaha
 Each counter SHALL draw its misbaha in its own stone: amber for morning adhkar, lapis for evening adhkar and emerald for the free tasbih.

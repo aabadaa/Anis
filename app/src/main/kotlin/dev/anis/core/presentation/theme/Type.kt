@@ -44,10 +44,12 @@ internal fun anisTypography(arabic: Boolean): Typography {
     val base = Typography()
     fun TextStyle.kufi(size: TextUnit, lineHeight: TextUnit) =
         copy(fontFamily = NotoKufiArabic, fontSize = size, lineHeight = lineHeight, letterSpacing = 0.sp)
+    // Labels and notes a weight bolder than Wear's, so they stay clear in daylight.
     fun TextStyle.label(size: TextUnit, lineHeight: TextUnit) =
-        if (arabic) kufi(size, lineHeight) else copy(fontSize = size, lineHeight = lineHeight)
+        (if (arabic) kufi(size, lineHeight) else copy(fontSize = size, lineHeight = lineHeight))
+            .copy(fontWeight = FontWeight.SemiBold)
     fun TextStyle.body(lineHeight: TextUnit) =
-        if (arabic) copy(letterSpacing = 0.sp, lineHeight = lineHeight) else this
+        (if (arabic) copy(letterSpacing = 0.sp, lineHeight = lineHeight) else this).copy(fontWeight = FontWeight.Medium)
 
     return base.copy(
         displayLarge = base.displayLarge.kufi(40.sp, 50.sp),
@@ -114,7 +116,7 @@ object AnisType {
     val Count = kufi.copy(fontSize = 30.sp, lineHeight = 36.sp)
 
     /** The target after the count: "/ 3". */
-    val CountTarget = kufi.copy(fontWeight = FontWeight.Normal, fontSize = 13.5.sp, lineHeight = 19.sp)
+    val CountTarget = kufi.copy(fontWeight = FontWeight.Medium, fontSize = 13.5.sp, lineHeight = 19.sp)
 
     /** The count on the free tasbih, the largest thing on its screen. */
     val CountLarge = kufi.copy(fontSize = 40.sp, lineHeight = 52.sp)
