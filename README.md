@@ -5,14 +5,13 @@ It is an open-source tasbih and adhkar counter for **Wear OS**, built first for 
 Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers on watches that support hand gestures.
 
 <p align="center">
-  <img src="docs/mockups/home.png" width="190" alt="Home screen mockup">
-  <img src="docs/mockups/session.png" width="190" alt="Morning adhkar list mockup">
-  <img src="docs/mockups/counter.png" width="190" alt="Counter screen mockup">
-  <img src="docs/mockups/tasbih.png" width="190" alt="Free tasbih screen mockup">
+  <img src="docs/mockups/home.png" width="190" alt="Home screen">
+  <img src="docs/mockups/session.png" width="190" alt="Morning adhkar list">
+  <img src="docs/mockups/counter.png" width="190" alt="Counter screen">
+  <img src="docs/mockups/tasbih.png" width="190" alt="Free tasbih screen">
 </p>
 
-> **These are design mockups, not screenshots.** Version 0.1 hasn't been run on a watch yet.
-> Real screenshots will replace them once it has.
+> Screenshots from the Wear OS emulator (Small Round, API 37). Version 0.1 hasn't been run on a real watch yet.
 
 ## Features
 
@@ -129,8 +128,7 @@ app/src/main/
     ├── ui/                          screens and navigation (Compose for Wear OS, Material 3)
     └── AdhkarViewModel.kt
 scripts/
-├── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
-└── draw_mockups.py                  draws the mockups in docs/mockups
+└── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
 ```
 
 ### Tech
@@ -148,7 +146,7 @@ scripts/
 
 ## Roadmap
 
-- [ ] Run on Galaxy Watch and Pixel Watch, and replace the mockups with real screenshots
+- [ ] Run on Galaxy Watch and Pixel Watch
 - [ ] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
 - [ ] Tile and watch-face complication
 - [ ] Prayer times (مواقيت الصلاة) with settings, using [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin),
