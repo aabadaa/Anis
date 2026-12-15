@@ -65,7 +65,16 @@ fun TasbihScreen(
     state: TasbihState,
     onAction: (TasbihAction) -> Unit,
 ) {
-    CountingSession(label = stringResource(R.string.tasbih))
+    CountingSession(label = stringResource(R.string.tasbih)) {
+        TasbihContent(state, onAction)
+    }
+}
+
+@Composable
+private fun TasbihContent(
+    state: TasbihState,
+    onAction: (TasbihAction) -> Unit,
+) {
     // Full at the end of a round, then it starts again from empty. Read through State so the
     // ring redraws on every count.
     val ringProgress by rememberUpdatedState(

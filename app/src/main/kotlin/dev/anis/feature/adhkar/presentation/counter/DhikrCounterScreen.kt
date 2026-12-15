@@ -62,8 +62,16 @@ fun DhikrCounterScreen(
     state: DhikrCounterState,
     onAction: (DhikrCounterAction) -> Unit,
 ) {
-    CountingSession(label = stringResource(state.progress.session.titleRes()))
+    CountingSession(label = stringResource(state.progress.session.titleRes())) {
+        DhikrCounterContent(state, onAction)
+    }
+}
 
+@Composable
+private fun DhikrCounterContent(
+    state: DhikrCounterState,
+    onAction: (DhikrCounterAction) -> Unit,
+) {
     if (state.finished) {
         FinishedContent(onClose = { onAction(DhikrCounterAction.OnCloseClick) })
         return
