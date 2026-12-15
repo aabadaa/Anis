@@ -12,6 +12,7 @@ import dev.anis.feature.adhkar.presentation.counter.DhikrCounterRoot
 import dev.anis.feature.adhkar.presentation.session.SessionRoot
 import dev.anis.feature.home.presentation.HomeRoot
 import dev.anis.feature.settings.presentation.SettingsRoot
+import dev.anis.feature.settings.presentation.sensitivity.PinchSensitivityRoot
 import dev.anis.feature.tasbih.presentation.buzz.TasbihBuzzRoot
 import dev.anis.feature.tasbih.presentation.counter.TasbihRoot
 import dev.anis.feature.tasbih.presentation.phrase.TasbihPhraseRoot
@@ -25,6 +26,7 @@ private object Routes {
     const val TASBIH_PHRASE = "tasbih/phrase"
     const val TASBIH_BUZZ = "tasbih/buzz"
     const val SETTINGS = "settings"
+    const val PINCH_SENSITIVITY = "settings/pinch"
 
     fun session(session: Session) = "session/${session.name}"
     fun counter(session: Session, index: Int) = "counter/${session.name}/$index"
@@ -65,7 +67,10 @@ fun AnisApp() {
                     TasbihBuzzRoot(onDone = { navController.popBackStack() })
                 }
                 composable(Routes.SETTINGS) {
-                    SettingsRoot()
+                    SettingsRoot(onOpenPinchSensitivity = { navController.navigate(Routes.PINCH_SENSITIVITY) })
+                }
+                composable(Routes.PINCH_SENSITIVITY) {
+                    PinchSensitivityRoot()
                 }
             }
         }

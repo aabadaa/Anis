@@ -14,14 +14,14 @@ import kotlin.math.sqrt
 class MotionPinchSensor(context: Context) : PinchSensor {
     private val sensors = context.getSystemService(SensorManager::class.java)
 
-    override val doublePinches: Flow<Unit> = callbackFlow {
+    override fun pinches(single: Boolean, sensitivity: Int): Flow<Unit> = callbackFlow {
         val accelerometer = sensors?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         if (accelerometer == null) {
             close()
             return@callbackFlow
         }
         val gyroscope = sensors.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
-        val detector = DoublePinchDetector()
+        val detector = PinchDetector(PinchDetector.config(single, sensitivity))
         var gyro = 0f
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {

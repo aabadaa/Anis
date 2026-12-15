@@ -5,7 +5,7 @@ import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import org.junit.jupiter.api.Test
 
-class DoublePinchDetectorTest {
+class PinchDetectorTest {
 
     /** Feeds a still wrist (gravity on z, small noise) at 200 Hz with jolts at [joltsAtMs]. */
     private fun run(
@@ -13,8 +13,9 @@ class DoublePinchDetectorTest {
         lengthMs: Long = 2_000,
         jolt: Float = 3f,
         gyro: Float = 0.1f,
+        config: PinchDetector.Config = PinchDetector.config(single = false, sensitivity = 5),
     ): List<Long> {
-        val detector = DoublePinchDetector()
+        val detector = PinchDetector(config)
         val hits = mutableListOf<Long>()
         var t = 0L
         var i = 0
@@ -66,5 +67,42 @@ class DoublePinchDetectorTest {
     @Test
     fun `small jolts are ignored`() {
         assertThat(run(listOf(500, 750), jolt = 0.5f)).isEmpty()
+    }
+
+    private fun single(joltsAtMs: List<Long>, jolt: Float = 6f, gyro: Float = 0.1f) =
+        run(joltsAtMs, jolt = jolt, gyro = gyro, config = PinchDetector.config(single = true, sensitivity = 5))
+
+    @Test
+    fun `single mode counts each pinch once`() {
+        assertThat(single(listOf(300, 1_100))).containsExactly(300L, 1_100L)
+    }
+
+    @Test
+    fun `single mode ignores the release jolt right after a pinch`() {
+        assertThat(single(listOf(300, 700))).containsExactly(300L)
+    }
+
+    @Test
+    fun `single mode accepts the wrist turn a pinch causes`() {
+        assertThat(single(listOf(300), gyro = 2.5f)).containsExactly(300L)
+    }
+
+    @Test
+    fun `single mode ignores taps during arm movement`() {
+        assertThat(single(listOf(300), gyro = 5f)).isEmpty()
+    }
+
+    @Test
+    fun `single mode ignores weak jolts`() {
+        assertThat(single(listOf(300), jolt = 3f)).isEmpty()
+    }
+
+    @Test
+    fun `higher sensitivity counts lighter single pinches`() {
+        val light = 2.5f
+        assertThat(run(listOf(300), jolt = light, config = PinchDetector.config(single = true, sensitivity = 9)))
+            .containsExactly(300L)
+        assertThat(run(listOf(300), jolt = light, config = PinchDetector.config(single = true, sensitivity = 1)))
+            .isEmpty()
     }
 }

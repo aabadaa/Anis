@@ -21,6 +21,14 @@
     <string name="auto_advance">Move on when a dhikr is done</string>
     <string name="input_help">Tap, double pinch or turn the bezel to count. Turn it back to undo.</string>
     <string name="pinch_help">Double pinch uses the hand gestures of Wear OS 7. On other watches, such as Galaxy Watch, Anis notices it with the motion sensors while you count.</string>
+    <string name="single_pinch">Single pinch</string>
+    <string name="single_pinch_detail">Count with one pinch instead of two. Turn off if it counts by itself.</string>
+    <string name="pinch_sensitivity">Pinch sensitivity</string>
+    <string name="pinch_sensitivity_value">%1$s of 9 · turn the bezel</string>
+    <string name="pinch_firmer">Firmer pinch</string>
+    <string name="pinch_lighter">Lighter pinch</string>
+    <string name="pinch_test_single">Pinch once to test</string>
+    <string name="pinch_test_double">Double pinch to test</string>
     <string name="credits">Adhkar text: Morning and Evening Adhkar DB by Seen Arabic (MIT).</string>
     <string name="choose_dhikr">Choose a dhikr</string>
     <string name="buzz_title">Buzz every</string>

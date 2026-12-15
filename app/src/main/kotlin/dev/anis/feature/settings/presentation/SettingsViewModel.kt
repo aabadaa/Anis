@@ -20,6 +20,7 @@ class SettingsViewModel(private val settingsRepository: SettingsRepository) : Vi
             when (action) {
                 is SettingsAction.OnHapticsChange -> settingsRepository.setHaptics(action.enabled)
                 is SettingsAction.OnAutoAdvanceChange -> settingsRepository.setAutoAdvance(action.enabled)
+                is SettingsAction.OnSinglePinchChange -> settingsRepository.setSinglePinch(action.enabled)
             }
         }
     }

@@ -56,9 +56,11 @@ The system sends the watch's *primary action* gesture to the app, and on Pixel W
 - It needs **Wear OS 7** (API 37) and a watch whose maker has turned on the Wear OS gesture framework.
   Today that's **Pixel Watch 3 and newer**.
 - **Galaxy Watch and other watches without it:** Anis detects the double pinch itself from the motion sensors
-  (`DoublePinchDetector`). Each pinch sends a short jolt through the wrist; two jolts 100 to 500 ms apart, while the
+  (`PinchDetector`). Each pinch sends a short jolt through the wrist; two jolts 100 to 500 ms apart, while the
   wrist isn't turning, count one. The accelerometer and gyroscope run only while a counting screen is open, and stop
   as soon as the system reports its own gesture, so a pinch never counts twice. Nothing to turn on.
+  Settings can switch to **single pinch** (one firm pinch counts) and set **pinch sensitivity** from 1 to 9 with the
+  bezel; that screen lights a star for each pinch it feels, so you can test while you tune.
   Samsung's own pinch service is closed to other apps, which is why Anis doesn't use it.
 - The counting screens keep the screen on, because the system doesn't send the gesture while the screen is off or dimmed.
 

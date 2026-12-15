@@ -8,4 +8,8 @@ interface SettingsRepository {
     suspend fun setHaptics(enabled: Boolean)
 
     suspend fun setAutoAdvance(enabled: Boolean)
+
+    suspend fun setSinglePinch(enabled: Boolean)
+
+    suspend fun setPinchSensitivity(level: Int)
 }

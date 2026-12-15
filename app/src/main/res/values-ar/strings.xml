@@ -21,6 +21,14 @@
     <string name="auto_advance">الانتقال للذكر التالي عند الانتهاء</string>
     <string name="input_help">انقر، أو اضغط بإصبعيك مرتين، أو أدر الإطار للعد. أدره للخلف للتراجع.</string>
     <string name="pinch_help">الضغط بالإصبعين يستخدم إيماءات اليد في Wear OS 7، وفي الساعات الأخرى مثل Galaxy Watch يلتقطه أنيس بحساسات الحركة أثناء العد.</string>
+    <string name="single_pinch">ضغطة واحدة</string>
+    <string name="single_pinch_detail">العد بضغطة واحدة بدل ضغطتين. أطفئها إن كان العد يحدث وحده.</string>
+    <string name="pinch_sensitivity">حساسية الضغط</string>
+    <string name="pinch_sensitivity_value">%1$s من ٩ · أدر الإطار</string>
+    <string name="pinch_firmer">ضغطة أقوى</string>
+    <string name="pinch_lighter">ضغطة أخف</string>
+    <string name="pinch_test_single">اضغط مرة للتجربة</string>
+    <string name="pinch_test_double">اضغط مرتين للتجربة</string>
     <string name="credits">نصوص الأذكار: قاعدة بيانات أذكار الصباح والمساء من Seen Arabic (رخصة MIT).</string>
     <string name="choose_dhikr">اختر الذكر</string>
     <string name="buzz_title">اهتزاز كل</string>

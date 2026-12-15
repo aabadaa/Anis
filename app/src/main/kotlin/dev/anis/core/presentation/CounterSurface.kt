@@ -21,6 +21,7 @@ import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureAction
 import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickIndicator
@@ -28,6 +29,8 @@ import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickInd
 import androidx.wear.compose.material3.onehandedgesture.oneHandedGesture
 import androidx.wear.compose.material3.onehandedgesture.rememberOneHandedGestureConfiguration
 import dev.anis.core.domain.PinchSensor
+import dev.anis.core.domain.SettingsRepository
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -67,13 +70,18 @@ fun CounterSurface(
     // Watches without the gesture framework (such as Galaxy Watch) get the pinch from the motion
     // sensors instead, but only while the screen is in front. It stops once the framework says
     // its own gesture is available, so a pinch never counts twice.
+    // The "Single pinch" and "Pinch sensitivity" settings tune the detector.
     val pinchSensor = koinInject<PinchSensor>()
+    val settingsRepository = koinInject<SettingsRepository>()
+    val pinchMode by remember { settingsRepository.settings.map { it.singlePinch to it.pinchSensitivity } }
+        .collectAsStateWithLifecycle(initialValue = null)
     var platformGesture by remember { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(platformGesture, lifecycle) {
+    LaunchedEffect(platformGesture, pinchMode, lifecycle) {
+        val (single, sensitivity) = pinchMode ?: return@LaunchedEffect
         if (!platformGesture) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                pinchSensor.doublePinches.collect { count() }
+                pinchSensor.pinches(single, sensitivity).collect { count() }
             }
         }
     }

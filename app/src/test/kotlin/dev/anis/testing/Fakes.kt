@@ -61,6 +61,8 @@ class FakeSettingsRepository(initial: Settings = Settings()) : SettingsRepositor
     override val settings: Flow<Settings> = flow
     override suspend fun setHaptics(enabled: Boolean) = flow.update { it.copy(haptics = enabled) }
     override suspend fun setAutoAdvance(enabled: Boolean) = flow.update { it.copy(autoAdvance = enabled) }
+    override suspend fun setSinglePinch(enabled: Boolean) = flow.update { it.copy(singlePinch = enabled) }
+    override suspend fun setPinchSensitivity(level: Int) = flow.update { it.copy(pinchSensitivity = level) }
 }
 
 class FakeTasbihRepository(initial: TasbihState = TasbihState()) : TasbihRepository {

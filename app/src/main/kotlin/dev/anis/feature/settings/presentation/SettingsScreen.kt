@@ -19,23 +19,29 @@ import androidx.wear.compose.material3.SwitchButton
 import androidx.wear.compose.material3.Text
 import dev.anis.R
 import dev.anis.core.domain.Settings
+import dev.anis.core.presentation.AnisCard
 import dev.anis.core.presentation.anisSwitchColors
 import dev.anis.core.presentation.ornament.EmblemKind
 import dev.anis.core.presentation.ornament.OrnateHeader
 import dev.anis.core.presentation.ornament.StarDivider
 import dev.anis.core.presentation.theme.AnisColors
+import dev.anis.core.presentation.theme.localizedNumber
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun SettingsRoot(viewModel: SettingsViewModel = koinViewModel()) {
+fun SettingsRoot(
+    onOpenPinchSensitivity: () -> Unit,
+    viewModel: SettingsViewModel = koinViewModel(),
+) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
-    SettingsScreen(state = settings, onAction = viewModel::onAction)
+    SettingsScreen(state = settings, onAction = viewModel::onAction, onOpenPinchSensitivity = onOpenPinchSensitivity)
 }
 
 @Composable
 fun SettingsScreen(
     state: Settings,
     onAction: (SettingsAction) -> Unit,
+    onOpenPinchSensitivity: () -> Unit,
 ) {
     val listState = rememberTransformingLazyColumnState()
 
@@ -60,6 +66,25 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = anisSwitchColors(),
                     label = { Text(stringResource(R.string.auto_advance)) },
+                )
+            }
+            item {
+                SwitchButton(
+                    checked = state.singlePinch,
+                    onCheckedChange = { onAction(SettingsAction.OnSinglePinchChange(it)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = anisSwitchColors(),
+                    label = { Text(stringResource(R.string.single_pinch)) },
+                    secondaryLabel = { Text(stringResource(R.string.single_pinch_detail)) },
+                )
+            }
+            item {
+                AnisCard(
+                    onClick = onOpenPinchSensitivity,
+                    label = { Text(stringResource(R.string.pinch_sensitivity)) },
+                    secondaryLabel = {
+                        Text(stringResource(R.string.pinch_sensitivity_value, localizedNumber(state.pinchSensitivity)))
+                    },
                 )
             }
             listOf(R.string.input_help, R.string.pinch_help).forEach { text ->
