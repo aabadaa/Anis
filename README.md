@@ -217,8 +217,16 @@ The signing key never goes in the repo. The workflow reads it from these reposit
 | `ANIS_KEY_ALIAS` | The key alias |
 | `ANIS_KEY_PASSWORD` | The key password |
 
-To sign a release build locally, set `ANIS_KEYSTORE_PATH` to the keystore file and the three password and alias
-variables, then run `./gradlew assembleRelease`. Without them the release build comes out unsigned.
+To sign release builds locally, point Gradle at the keystore in `~/.gradle/gradle.properties` (outside the repo):
+
+```properties
+anis.keystorePath=/path/to/anis-release.jks
+```
+
+On a Mac, Gradle then reads the password from the Keychain item *Anis release keystore*
+(`security add-generic-password -a anis -s "Anis release keystore" -w`). Elsewhere, add `anis.keystorePassword` to
+the same file. The alias defaults to `anis`, and the key password to the keystore password. The `ANIS_*` environment
+variables above override these. Without a keystore, the release build comes out unsigned.
 
 ### Tech
 

@@ -20,16 +20,24 @@ android {
         versionName = providers.gradleProperty("anis.versionName").orNull ?: "0.1.0"
     }
 
-    // The release key comes from the environment (GitHub secrets in CI) and never
-    // lives in the repo. Without it, release builds come out unsigned.
-    val releaseKeystore = providers.environmentVariable("ANIS_KEYSTORE_PATH").orNull
+    // The release key never lives in the repo. CI passes it in environment variables
+    // (from GitHub secrets). Locally, set anis.keystorePath in ~/.gradle/gradle.properties
+    // and keep the password in the macOS Keychain as "Anis release keystore", or set
+    // anis.keystorePassword. Without a keystore, release builds come out unsigned.
+    fun secret(env: String, property: String) =
+        providers.environmentVariable(env).orElse(providers.gradleProperty(property)).orNull
+    val releaseKeystore = secret("ANIS_KEYSTORE_PATH", "anis.keystorePath")
     signingConfigs {
         if (releaseKeystore != null) {
+            val password = secret("ANIS_KEYSTORE_PASSWORD", "anis.keystorePassword")
+                ?: providers.exec {
+                    commandLine("security", "find-generic-password", "-s", "Anis release keystore", "-w")
+                }.standardOutput.asText.get().trim()
             create("release") {
                 storeFile = file(releaseKeystore)
-                storePassword = providers.environmentVariable("ANIS_KEYSTORE_PASSWORD").get()
-                keyAlias = providers.environmentVariable("ANIS_KEY_ALIAS").get()
-                keyPassword = providers.environmentVariable("ANIS_KEY_PASSWORD").get()
+                storePassword = password
+                keyAlias = secret("ANIS_KEY_ALIAS", "anis.keyAlias") ?: "anis"
+                keyPassword = secret("ANIS_KEY_PASSWORD", "anis.keyPassword") ?: password
             }
         }
     }
