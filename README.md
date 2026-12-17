@@ -281,4 +281,5 @@ python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/ma
 
 ## License
 
-To be decided.
+Anis is released under the [MIT License](LICENSE). The adhkar data and the fonts keep their own
+licences, listed under Credits.
