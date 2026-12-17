@@ -12,17 +12,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material3.EdgeButton
@@ -31,7 +36,9 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.domain.CountResult
 import dev.anis.core.presentation.ObserveAsEvents
+import dev.anis.core.presentation.rememberHaptics
 import dev.anis.core.presentation.RotaryStepper
 import dev.anis.core.presentation.StepButton
 import dev.anis.core.presentation.theme.AnisColors
@@ -49,6 +56,13 @@ fun RandomCountRoot(
     viewModel: RandomCountViewModel = koinViewModel(),
 ) {
     val count by viewModel.state.collectAsStateWithLifecycle()
+    val haptics = rememberHaptics()
+    // A tick for each change of the number, not for the first reading of the saved one.
+    var felt by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(count) {
+        if (felt != null && count != felt) haptics.play(CountResult.COUNTED)
+        felt = count
+    }
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
             RandomCountEvent.Saved -> onDone()
@@ -81,7 +95,7 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(start = 30.dp, end = 30.dp, top = 30.dp, bottom = 52.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 30.dp, end = 30.dp, top = 36.dp, bottom = 46.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
@@ -91,13 +105,16 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
                     color = AnisColors.Gold,
                     textAlign = TextAlign.Center,
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    StepButton({ onAction(RandomCountAction.OnStep(-1)) }, stringResource(R.string.reminder_fewer), plus = false)
-                    Text(text = localizedNumber(count), style = AnisType.CountLarge, color = AnisColors.Ivory)
-                    StepButton({ onAction(RandomCountAction.OnStep(1)) }, stringResource(R.string.reminder_more), plus = true)
+                // − on the left and + on the right in either language, like the beads above.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        StepButton({ onAction(RandomCountAction.OnStep(-1)) }, stringResource(R.string.reminder_fewer), plus = false)
+                        Text(text = localizedNumber(count), style = AnisType.CountLarge, color = AnisColors.Ivory)
+                        StepButton({ onAction(RandomCountAction.OnStep(1)) }, stringResource(R.string.reminder_more), plus = true)
+                    }
                 }
             }
             BezelScale(count = count, modifier = Modifier.fillMaxSize())
@@ -114,9 +131,9 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
 }
 
 /**
- * The range 1 to 10 as beads along the screen's edge, around the Save button, lit up to [count].
- * 1 sits at the right and 10 at the left, so turning the bezel clockwise walks the beads the same
- * way in either language.
+ * The range 1 to 10 as beads along the top of the screen's edge, either side of the clock, lit up
+ * to [count]. 1 sits at the left and 10 at the right, so turning the bezel clockwise walks the
+ * beads the same way in either language.
  */
 @Composable
 private fun BezelScale(count: Int, modifier: Modifier = Modifier) {
@@ -133,9 +150,9 @@ private fun BezelScale(count: Int, modifier: Modifier = Modifier) {
             center.x + r * cos(Math.toRadians(degrees.toDouble())).toFloat(),
             center.y + r * sin(Math.toRadians(degrees.toDouble())).toFloat(),
         )
-        // Two arcs of beads either side of the button: 2° to 50° and 130° to 178° (0° is 3 o'clock, clockwise).
+        // Two arcs of beads either side of the clock: 186° to 246° and 294° to 354° (0° is 3 o'clock, clockwise).
         val angles = List(beads) { i ->
-            if (i < half) 2f + i * 12f else 130f + (i - half) * 12f
+            if (i < half) 186f + i * 15f else 294f + (i - half) * 15f
         }
         angles.forEachIndexed { i, degrees ->
             val lit = i < count - ReminderSettings.MIN_PER_DAY + 1
@@ -145,7 +162,7 @@ private fun BezelScale(count: Int, modifier: Modifier = Modifier) {
                 center = point(degrees),
             )
         }
-        listOf(first to angles.first() - 9f, last to angles.last() + 9f).forEach { (text, degrees) ->
+        listOf(first to angles.first() - 10f, last to angles.last() + 10f).forEach { (text, degrees) ->
             val layout = measurer.measure(text, labelStyle)
             val at = point(degrees, radius - 2.dp.toPx())
             drawText(layout, topLeft = Offset(at.x - layout.size.width / 2, at.y - layout.size.height / 2))

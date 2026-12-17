@@ -11,8 +11,8 @@ and, if they like, to send a short dhikr now and then at random times during the
   - Morning adhkar, off by default, time 6:30 AM by default.
   - Evening adhkar, off by default, time 5:00 PM by default.
   - Dhikr at random times, off by default, 3 a day by default (1 to 10, set with the bezel or
-    − / + and kept with a Save button; the range shows as beads along the screen's edge around
-    the button), only between 9:00 AM and 9:00 PM by default (both hours changeable).
+    − / + and kept with a Save button; the range shows as beads along the top edge of the screen,
+    lit up to the number, and each change ticks), only between 9:00 AM and 9:00 PM by default (both hours changeable).
 - Times are set with the Wear OS time picker, which follows the watch's 12 or 24 hour setting.
 - The reminders are exact AlarmManager alarms that may fire while the watch sleeps
   (`setExactAndAllowWhileIdle`) with `USE_EXACT_ALARM`, granted at install. Inexact alarms came
