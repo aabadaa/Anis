@@ -29,17 +29,28 @@ class Haptics(private val view: View, context: Context) {
 
     fun play(result: CountResult) {
         when (result) {
-            CountResult.COUNTED -> view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            CountResult.COUNTED -> vibrator.vibrate(tick)
             CountResult.TARGET_REACHED -> vibrator.vibrate(TARGET_PULSE)
             CountResult.NO_CHANGE -> view.performHapticFeedback(HapticFeedbackConstants.REJECT)
         }
     }
+
+    // A short, light buzz from the vibrator itself. View haptic feedback (CLOCK_TICK) is
+    // played by some watches (Galaxy Watch) as a segment too faint to feel.
+    private val tick: VibrationEffect =
+        if (vibrator.hasAmplitudeControl()) {
+            VibrationEffect.createOneShot(TICK_MS, TICK_AMPLITUDE)
+        } else {
+            VibrationEffect.createOneShot(TICK_MS, VibrationEffect.DEFAULT_AMPLITUDE)
+        }
 
     fun finished() {
         vibrator.vibrate(FINISHED_PULSE)
     }
 
     private companion object {
+        const val TICK_MS = 30L
+        const val TICK_AMPLITUDE = 160
         val TARGET_PULSE: VibrationEffect = VibrationEffect.createWaveform(longArrayOf(0, 120, 80, 120), -1)
         val FINISHED_PULSE: VibrationEffect =
             VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 200, 100, 300), -1)
