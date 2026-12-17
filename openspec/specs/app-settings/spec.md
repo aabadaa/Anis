@@ -65,3 +65,12 @@ Settings SHALL offer a Language row showing the current language in its own scri
 #### Scenario: Switch to English
 - **WHEN** the person taps Language while the interface is Arabic
 - **THEN** the interface becomes English, left to right, and stays English after the app restarts
+
+### Requirement: Reminders row
+Settings SHALL show a Reminders row under Language that opens the Reminders screen and says
+which reminders are on, or Off.
+
+#### Scenario: Summary
+- **GIVEN** only the morning reminder is on, at 6:30 AM
+- **WHEN** the person opens Settings
+- **THEN** the Reminders row reads "Morning 6:30 AM"
