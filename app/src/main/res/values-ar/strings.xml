@@ -75,7 +75,6 @@
     <string name="reminder_summary_morning">الصباح ⁨%1$s⁩</string>
     <string name="reminder_summary_evening">المساء ⁨%1$s⁩</string>
     <string name="reminder_summary_random">ذكر عشوائي</string>
-    <string name="reminder_turn_bezel">أدر الإطار</string>
     <string name="reminder_fewer">أقل</string>
     <string name="reminder_more">أكثر</string>
     <plurals name="reminder_times">
@@ -86,12 +85,8 @@
         <item quantity="many">%d مرة</item>
         <item quantity="other">%d مرة</item>
     </plurals>
-    <plurals name="reminder_per_day">
-        <item quantity="zero">مرة في اليوم</item>
-        <item quantity="one">مرة في اليوم</item>
-        <item quantity="two">مرتان في اليوم</item>
-        <item quantity="few">مرات في اليوم</item>
-        <item quantity="many">مرة في اليوم</item>
-        <item quantity="other">مرة في اليوم</item>
-    </plurals>
+    <string name="reminder_exact">التذكير في وقته</string>
+    <string name="reminder_exact_detail">اسمح بضبط المنبّهات كي لا يتأخر.</string>
+    <string name="reminder_range">من %1$s إلى %2$s</string>
+    <string name="save">حفظ</string>
 </resources>

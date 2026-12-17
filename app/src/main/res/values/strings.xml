@@ -75,15 +75,14 @@
     <string name="reminder_summary_morning">Morning ⁨%1$s⁩</string>
     <string name="reminder_summary_evening">Evening ⁨%1$s⁩</string>
     <string name="reminder_summary_random">Random dhikr</string>
-    <string name="reminder_turn_bezel">Turn the bezel</string>
     <string name="reminder_fewer">Fewer</string>
     <string name="reminder_more">More</string>
     <plurals name="reminder_times">
         <item quantity="one">Once</item>
         <item quantity="other">%d times</item>
     </plurals>
-    <plurals name="reminder_per_day">
-        <item quantity="one">time a day</item>
-        <item quantity="other">times a day</item>
-    </plurals>
+    <string name="reminder_exact">On-time reminders</string>
+    <string name="reminder_exact_detail">Allow alarms so reminders are not late.</string>
+    <string name="reminder_range">From %1$s to %2$s</string>
+    <string name="save">Save</string>
 </resources>

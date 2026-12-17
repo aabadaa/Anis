@@ -17,8 +17,8 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 /**
- * Receives the reminder alarms, and sets the alarms again after a reboot, an app update or a
- * change of time or time zone (alarms do not survive those).
+ * Receives the reminder alarms, and sets the alarms again after a reboot, an app update, a
+ * change of time or time zone (alarms do not survive those) or of the exact-alarm access.
  */
 class ReminderReceiver : BroadcastReceiver(), KoinComponent {
 

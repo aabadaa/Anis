@@ -100,7 +100,7 @@ fun AnisApp(link: AppLink.Target? = null) {
                     ReminderTimeRoot(onDone = { navController.popBackStack() })
                 }
                 composable(Routes.REMINDER_COUNT) {
-                    RandomCountRoot()
+                    RandomCountRoot(onDone = { navController.popBackStack() })
                 }
                 composable(Routes.PINCH_SENSITIVITY) {
                     PinchSensitivityRoot()

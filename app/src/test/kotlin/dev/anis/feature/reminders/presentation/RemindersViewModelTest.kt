@@ -34,16 +34,21 @@ class RemindersViewModelTest {
     }
 
     @Test
-    fun `random count stays between 1 and 10`() {
+    fun `random count stays between 1 and 10 and is kept only on save`() {
         val repository = FakeReminderRepository(ReminderSettings(randomPerDay = 10))
         val scheduler = FakeReminderScheduler()
         val vm = RandomCountViewModel(repository, scheduler)
 
         vm.onAction(RandomCountAction.OnStep(1))
-        assertThat(repository.flow.value.randomPerDay).isEqualTo(10)
+        assertThat(vm.state.value).isEqualTo(10)
 
         vm.onAction(RandomCountAction.OnStep(-1))
-        assertThat(repository.flow.value.randomPerDay).isEqualTo(9)
-        assertThat(scheduler.scheduled.last().randomPerDay).isEqualTo(9)
+        vm.onAction(RandomCountAction.OnStep(-1))
+        assertThat(vm.state.value).isEqualTo(8)
+        assertThat(repository.flow.value.randomPerDay).isEqualTo(10)
+
+        vm.onAction(RandomCountAction.OnSave)
+        assertThat(repository.flow.value.randomPerDay).isEqualTo(8)
+        assertThat(scheduler.scheduled.last().randomPerDay).isEqualTo(8)
     }
 }

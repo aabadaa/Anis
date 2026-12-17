@@ -17,29 +17,44 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.wear.compose.material3.EdgeButton
+import androidx.wear.compose.material3.EdgeButtonSize
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import dev.anis.R
+import dev.anis.core.presentation.ObserveAsEvents
 import dev.anis.core.presentation.RotaryStepper
 import dev.anis.core.presentation.StepButton
 import dev.anis.core.presentation.theme.AnisColors
 import dev.anis.core.presentation.theme.AnisType
+import dev.anis.core.presentation.theme.anisGoldButtonColors
+import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.core.presentation.theme.localizedNumber
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun RandomCountRoot(viewModel: RandomCountViewModel = koinViewModel()) {
+fun RandomCountRoot(
+    onDone: () -> Unit,
+    viewModel: RandomCountViewModel = koinViewModel(),
+) {
     val count by viewModel.state.collectAsStateWithLifecycle()
-    RandomCountScreen(count = count, onAction = viewModel::onAction)
+    ObserveAsEvents(viewModel.events) { event ->
+        when (event) {
+            RandomCountEvent.Saved -> onDone()
+        }
+    }
+    RandomCountScreen(count = count ?: return, onAction = viewModel::onAction)
 }
 
-/** How many a day, with the bezel or crown (or − / +), like the pinch sensitivity screen. */
+/**
+ * How many a day, with the bezel or crown (or − / +), like the pinch sensitivity screen, with the
+ * allowed range under it and a Save button.
+ */
 @Composable
 fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
     val focusRequester = remember { FocusRequester() }
@@ -60,9 +75,9 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 30.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 30.dp, end = 30.dp, top = 30.dp, bottom = 52.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
                     text = stringResource(R.string.reminder_how_many),
@@ -79,17 +94,23 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
                     StepButton({ onAction(RandomCountAction.OnStep(1)) }, stringResource(R.string.reminder_more), plus = true)
                 }
                 Text(
-                    text = pluralStringResource(R.plurals.reminder_per_day, count),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = AnisColors.Ivory,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    text = stringResource(R.string.reminder_turn_bezel),
+                    text = stringResource(
+                        R.string.reminder_range,
+                        localizedNumber(ReminderSettings.MIN_PER_DAY),
+                        localizedNumber(ReminderSettings.MAX_PER_DAY),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = AnisColors.Parchment,
                     textAlign = TextAlign.Center,
                 )
+            }
+            EdgeButton(
+                onClick = { onAction(RandomCountAction.OnSave) },
+                modifier = Modifier.align(Alignment.BottomCenter),
+                buttonSize = EdgeButtonSize.ExtraSmall,
+                colors = anisGoldButtonColors(),
+            ) {
+                Text(stringResource(R.string.save))
             }
         }
     }
