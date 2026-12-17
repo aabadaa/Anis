@@ -55,4 +55,8 @@
         <item quantity="many">%1$d دورة من %2$d</item>
         <item quantity="other">%1$d دورة من %2$d</item>
     </plurals>
+    <string name="hub_morning">الصباح</string>
+    <string name="hub_evening">المساء</string>
+    <string name="hub_all_done_title">تقبّل الله</string>
+    <string name="hub_all_done_subtitle">أتممت أذكار اليوم</string>
 </resources>

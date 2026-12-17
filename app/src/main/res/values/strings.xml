@@ -54,4 +54,9 @@
         <item quantity="one">%1$d round of %2$d done</item>
         <item quantity="other">%1$d rounds of %2$d done</item>
     </plurals>
+    <string name="hub_morning">Morning</string>
+    <string name="hub_evening">Evening</string>
+    <string name="hub_count" translatable="false">%1$d/%2$d</string>
+    <string name="hub_all_done_title">May Allah accept it</string>
+    <string name="hub_all_done_subtitle">Today\'s adhkar are done</string>
 </resources>
