@@ -133,9 +133,9 @@ private fun BezelScale(count: Int, modifier: Modifier = Modifier) {
             center.x + r * cos(Math.toRadians(degrees.toDouble())).toFloat(),
             center.y + r * sin(Math.toRadians(degrees.toDouble())).toFloat(),
         )
-        // Two arcs of beads either side of the button: 10° to 58° and 122° to 170° (0° is 3 o'clock, clockwise).
+        // Two arcs of beads either side of the button: 2° to 50° and 130° to 178° (0° is 3 o'clock, clockwise).
         val angles = List(beads) { i ->
-            if (i < half) 10f + i * 12f else 122f + (i - half) * 12f
+            if (i < half) 2f + i * 12f else 130f + (i - half) * 12f
         }
         angles.forEachIndexed { i, degrees ->
             val lit = i < count - ReminderSettings.MIN_PER_DAY + 1
