@@ -1,10 +1,7 @@
 package dev.anis.feature.reminders.presentation
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
-import android.provider.Settings
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,7 +32,6 @@ import dev.anis.core.presentation.AnisCard
 import dev.anis.core.presentation.anisSwitchColors
 import dev.anis.core.presentation.ornament.OrnateHeader
 import dev.anis.core.presentation.theme.AnisColors
-import dev.anis.feature.reminders.data.AlarmReminderScheduler
 import dev.anis.feature.reminders.domain.Reminder
 import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.feature.reminders.domain.ReminderTimeField
@@ -53,11 +49,9 @@ fun RemindersRoot(
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
         PackageManager.PERMISSION_GRANTED
     var canNotify by remember { mutableStateOf(allowed()) }
-    var exact by remember { mutableStateOf(AlarmReminderScheduler.canBeExact(context)) }
-    // The person may allow notifications or alarms in the watch's settings and come back.
+    // The person may allow notifications in the watch's settings and come back.
     LifecycleResumeEffect(Unit) {
         canNotify = allowed()
-        exact = AlarmReminderScheduler.canBeExact(context)
         onPauseOrDispose { }
     }
     val askPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -66,14 +60,6 @@ fun RemindersRoot(
     RemindersScreen(
         state = state,
         canNotify = canNotify,
-        exact = exact,
-        onAllowExact = {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                context.startActivity(
-                    Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}")),
-                )
-            }
-        },
         onAction = { action ->
             viewModel.onAction(action)
             if (action is RemindersAction.OnToggle && action.on && !canNotify &&
@@ -91,8 +77,6 @@ fun RemindersRoot(
 fun RemindersScreen(
     state: ReminderSettings,
     canNotify: Boolean,
-    exact: Boolean,
-    onAllowExact: () -> Unit,
     onAction: (RemindersAction) -> Unit,
     onPickTime: (ReminderTimeField) -> Unit,
     onPickCount: () -> Unit,
@@ -106,16 +90,6 @@ fun RemindersScreen(
             item { OrnateHeader(stringResource(R.string.reminders)) }
             if (state.anyOn && !canNotify) {
                 item { Note(stringResource(R.string.reminder_blocked), AnisColors.Coral) }
-            }
-            if ((state.morning || state.evening) && !exact) {
-                item {
-                    AnisCard(
-                        onClick = onAllowExact,
-                        frame = AnisColors.GoldFrameStrong,
-                        label = { Text(stringResource(R.string.reminder_exact)) },
-                        secondaryLabel = { Text(stringResource(R.string.reminder_exact_detail)) },
-                    )
-                }
             }
             item {
                 ReminderSwitch(

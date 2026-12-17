@@ -13,9 +13,9 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
- * One AlarmManager alarm per reminder, allowed to fire while the watch sleeps. With the
- * "Alarms and reminders" access the alarm is exact; without it Android may deliver it up to an
- * hour late, so the Reminders screen offers to open that setting. When an alarm fires,
+ * One exact AlarmManager alarm per reminder, allowed to fire while the watch sleeps
+ * (USE_EXACT_ALARM, granted at install). Should exact alarms ever be refused, it falls back to an
+ * inexact alarm, which Android may deliver up to an hour late. When an alarm fires,
  * [ReminderReceiver] posts the reminder and calls [schedule] again for the next one.
  */
 class AlarmReminderScheduler(
@@ -32,13 +32,6 @@ class AlarmReminderScheduler(
         set(Reminder.RANDOM, settings.random) { ReminderTimes.nextRandom(now, settings) }
     }
 
-    companion object {
-        /** True when Anis may set exact alarms (always below Android 12). */
-        fun canBeExact(context: Context): Boolean =
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
-                context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
-    }
-
     private fun set(reminder: Reminder, on: Boolean, next: () -> LocalDateTime) {
         val intent = ReminderReceiver.fireIntent(context, reminder)
         val pending = PendingIntent.getBroadcast(
@@ -49,7 +42,7 @@ class AlarmReminderScheduler(
         )
         if (on) {
             val at = next().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-            if (canBeExact(context)) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
                 alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
             } else {
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)

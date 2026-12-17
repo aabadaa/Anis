@@ -81,8 +81,5 @@
         <item quantity="one">Once</item>
         <item quantity="other">%d times</item>
     </plurals>
-    <string name="reminder_exact">On-time reminders</string>
-    <string name="reminder_exact_detail">Allow alarms so reminders are not late.</string>
-    <string name="reminder_range">From %1$s to %2$s</string>
     <string name="save">Save</string>
 </resources>

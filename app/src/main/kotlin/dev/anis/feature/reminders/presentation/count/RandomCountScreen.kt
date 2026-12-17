@@ -1,5 +1,6 @@
 package dev.anis.feature.reminders.presentation.count
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -36,6 +40,8 @@ import dev.anis.core.presentation.theme.anisGoldButtonColors
 import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.core.presentation.theme.localizedNumber
 import org.koin.androidx.compose.koinViewModel
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun RandomCountRoot(
@@ -93,17 +99,8 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
                     Text(text = localizedNumber(count), style = AnisType.CountLarge, color = AnisColors.Ivory)
                     StepButton({ onAction(RandomCountAction.OnStep(1)) }, stringResource(R.string.reminder_more), plus = true)
                 }
-                Text(
-                    text = stringResource(
-                        R.string.reminder_range,
-                        localizedNumber(ReminderSettings.MIN_PER_DAY),
-                        localizedNumber(ReminderSettings.MAX_PER_DAY),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = AnisColors.Parchment,
-                    textAlign = TextAlign.Center,
-                )
             }
+            BezelScale(count = count, modifier = Modifier.fillMaxSize())
             EdgeButton(
                 onClick = { onAction(RandomCountAction.OnSave) },
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -112,6 +109,46 @@ fun RandomCountScreen(count: Int, onAction: (RandomCountAction) -> Unit) {
             ) {
                 Text(stringResource(R.string.save))
             }
+        }
+    }
+}
+
+/**
+ * The range 1 to 10 as beads along the screen's edge, around the Save button, lit up to [count].
+ * 1 sits at the right and 10 at the left, so turning the bezel clockwise walks the beads the same
+ * way in either language.
+ */
+@Composable
+private fun BezelScale(count: Int, modifier: Modifier = Modifier) {
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(color = AnisColors.Gold)
+    val first = localizedNumber(ReminderSettings.MIN_PER_DAY)
+    val last = localizedNumber(ReminderSettings.MAX_PER_DAY)
+    Canvas(modifier) {
+        val center = Offset(size.width / 2, size.height / 2)
+        val radius = size.minDimension / 2 - 9.dp.toPx()
+        val beads = ReminderSettings.MAX_PER_DAY - ReminderSettings.MIN_PER_DAY + 1
+        val half = beads / 2
+        fun point(degrees: Float, r: Float = radius) = Offset(
+            center.x + r * cos(Math.toRadians(degrees.toDouble())).toFloat(),
+            center.y + r * sin(Math.toRadians(degrees.toDouble())).toFloat(),
+        )
+        // Two arcs of beads either side of the button: 10° to 58° and 122° to 170° (0° is 3 o'clock, clockwise).
+        val angles = List(beads) { i ->
+            if (i < half) 10f + i * 12f else 122f + (i - half) * 12f
+        }
+        angles.forEachIndexed { i, degrees ->
+            val lit = i < count - ReminderSettings.MIN_PER_DAY + 1
+            drawCircle(
+                color = if (lit) AnisColors.Gold else AnisColors.BronzeDeep,
+                radius = if (lit) 4.dp.toPx() else 3.dp.toPx(),
+                center = point(degrees),
+            )
+        }
+        listOf(first to angles.first() - 9f, last to angles.last() + 9f).forEach { (text, degrees) ->
+            val layout = measurer.measure(text, labelStyle)
+            val at = point(degrees, radius - 2.dp.toPx())
+            drawText(layout, topLeft = Offset(at.x - layout.size.width / 2, at.y - layout.size.height / 2))
         }
     }
 }

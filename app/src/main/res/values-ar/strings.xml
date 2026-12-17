@@ -85,8 +85,5 @@
         <item quantity="many">%d مرة</item>
         <item quantity="other">%d مرة</item>
     </plurals>
-    <string name="reminder_exact">التذكير في وقته</string>
-    <string name="reminder_exact_detail">اسمح بضبط المنبّهات كي لا يتأخر.</string>
-    <string name="reminder_range">من %1$s إلى %2$s</string>
     <string name="save">حفظ</string>
 </resources>
