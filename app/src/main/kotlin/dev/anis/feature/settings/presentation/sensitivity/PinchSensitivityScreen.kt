@@ -1,7 +1,6 @@
 package dev.anis.feature.settings.presentation.sensitivity
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,8 +25,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -36,8 +33,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.wear.compose.material3.FilledTonalIconButton
-import androidx.wear.compose.material3.IconButtonDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
@@ -46,6 +41,7 @@ import dev.anis.core.domain.PinchSensor
 import dev.anis.core.domain.Sensitivity
 import dev.anis.core.domain.Settings
 import dev.anis.core.presentation.RotaryStepper
+import dev.anis.core.presentation.StepButton
 import dev.anis.core.presentation.ornament.SmallStar
 import dev.anis.core.presentation.rememberHaptics
 import dev.anis.core.domain.CountResult
@@ -174,26 +170,6 @@ private fun LevelBeads(level: Int) {
                 radius = radius,
                 center = Offset(gap * (if (rtl) count - i - 0.5f else i + 0.5f), size.height / 2),
             )
-        }
-    }
-}
-
-@Composable
-private fun StepButton(onClick: () -> Unit, description: String, plus: Boolean) {
-    FilledTonalIconButton(
-        onClick = onClick,
-        modifier = Modifier.size(34.dp).semantics { contentDescription = description },
-        colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = AnisColors.Ink,
-            contentColor = AnisColors.Gold,
-        ),
-        border = BorderStroke(1.dp, AnisColors.Gold.copy(alpha = 0.45f)),
-    ) {
-        Canvas(Modifier.size(12.dp)) {
-            val stroke = 2.dp.toPx()
-            val mid = size.height / 2
-            drawLine(AnisColors.Gold, Offset(0f, mid), Offset(size.width, mid), stroke)
-            if (plus) drawLine(AnisColors.Gold, Offset(size.width / 2, 0f), Offset(size.width / 2, size.height), stroke)
         }
     }
 }

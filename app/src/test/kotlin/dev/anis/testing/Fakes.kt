@@ -9,6 +9,9 @@ import dev.anis.feature.adhkar.domain.Dhikr
 import dev.anis.feature.adhkar.domain.Period
 import dev.anis.feature.adhkar.domain.Session
 import dev.anis.feature.adhkar.domain.SessionProgressRepository
+import dev.anis.feature.reminders.domain.ReminderRepository
+import dev.anis.feature.reminders.domain.ReminderScheduler
+import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.feature.tasbih.domain.TasbihRepository
 import dev.anis.feature.tasbih.domain.TasbihState
 import kotlinx.coroutines.flow.Flow
@@ -88,5 +91,22 @@ class FakeLanguageRepository(private var chosen: AppLanguage = AppLanguage.DEFAU
     override val language: AppLanguage get() = chosen
     override fun setLanguage(language: AppLanguage) {
         chosen = language
+    }
+}
+
+class FakeReminderRepository(initial: ReminderSettings = ReminderSettings()) : ReminderRepository {
+    val flow = MutableStateFlow(initial)
+    override val settings: Flow<ReminderSettings> = flow
+    override suspend fun update(change: (ReminderSettings) -> ReminderSettings): ReminderSettings {
+        flow.update(change)
+        return flow.value
+    }
+}
+
+/** Remembers each schedule call instead of setting alarms. */
+class FakeReminderScheduler : ReminderScheduler {
+    val scheduled = mutableListOf<ReminderSettings>()
+    override fun schedule(settings: ReminderSettings) {
+        scheduled += settings
     }
 }

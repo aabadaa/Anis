@@ -59,4 +59,39 @@
     <string name="hub_evening">المساء</string>
     <string name="hub_all_done_title">تقبّل الله</string>
     <string name="hub_all_done_subtitle">أتممت أذكار اليوم</string>
+    <string name="reminders">التذكيرات</string>
+    <string name="reminder_time">وقت التذكير</string>
+    <string name="reminder_random">ذكر في أوقات عشوائية</string>
+    <string name="reminder_random_detail">⁨%1$s⁩ · ⁨%2$s⁩ – ⁨%3$s⁩</string>
+    <string name="reminder_how_many">كم مرة في اليوم</string>
+    <string name="reminder_from">من الساعة</string>
+    <string name="reminder_to">إلى الساعة</string>
+    <string name="reminder_note">تصل التذكيرات بصوت الساعة واهتزازها دون الحاجة إلى الهاتف.</string>
+    <string name="reminder_blocked">الإشعارات متوقفة لأنيس. فعّلها من إعدادات الساعة.</string>
+    <string name="reminder_morning_text">حان وقت أذكار الصباح</string>
+    <string name="reminder_evening_text">حان وقت أذكار المساء</string>
+    <string name="reminder_dhikr_title">ذكر</string>
+    <string name="reminder_count_it">سبّح</string>
+    <string name="reminder_summary_morning">الصباح ⁨%1$s⁩</string>
+    <string name="reminder_summary_evening">المساء ⁨%1$s⁩</string>
+    <string name="reminder_summary_random">ذكر عشوائي</string>
+    <string name="reminder_turn_bezel">أدر الإطار</string>
+    <string name="reminder_fewer">أقل</string>
+    <string name="reminder_more">أكثر</string>
+    <plurals name="reminder_times">
+        <item quantity="zero">%d مرة</item>
+        <item quantity="one">مرة واحدة</item>
+        <item quantity="two">مرتان</item>
+        <item quantity="few">%d مرات</item>
+        <item quantity="many">%d مرة</item>
+        <item quantity="other">%d مرة</item>
+    </plurals>
+    <plurals name="reminder_per_day">
+        <item quantity="zero">مرة في اليوم</item>
+        <item quantity="one">مرة في اليوم</item>
+        <item quantity="two">مرتان في اليوم</item>
+        <item quantity="few">مرات في اليوم</item>
+        <item quantity="many">مرة في اليوم</item>
+        <item quantity="other">مرة في اليوم</item>
+    </plurals>
 </resources>

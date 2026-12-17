@@ -8,6 +8,8 @@ import dev.anis.core.di.corePresentationModule
 import dev.anis.feature.adhkar.di.adhkarDataModule
 import dev.anis.feature.adhkar.di.adhkarPresentationModule
 import dev.anis.feature.home.di.homePresentationModule
+import dev.anis.feature.reminders.di.remindersDataModule
+import dev.anis.feature.reminders.di.remindersPresentationModule
 import dev.anis.feature.settings.di.settingsPresentationModule
 import dev.anis.feature.tasbih.di.tasbihDataModule
 import dev.anis.feature.tasbih.di.tasbihPresentationModule
@@ -35,6 +37,8 @@ class AnisApplication : Application() {
                 tasbihPresentationModule,
                 homePresentationModule,
                 settingsPresentationModule,
+                remindersDataModule,
+                remindersPresentationModule,
             )
         }
     }

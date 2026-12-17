@@ -1,6 +1,7 @@
 package dev.anis.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
@@ -11,6 +12,11 @@ import dev.anis.feature.adhkar.presentation.AdhkarNavArgs
 import dev.anis.feature.adhkar.presentation.counter.DhikrCounterRoot
 import dev.anis.feature.adhkar.presentation.session.SessionRoot
 import dev.anis.feature.home.presentation.HomeRoot
+import dev.anis.feature.reminders.domain.ReminderTimeField
+import dev.anis.feature.reminders.presentation.ReminderNavArgs
+import dev.anis.feature.reminders.presentation.RemindersRoot
+import dev.anis.feature.reminders.presentation.count.RandomCountRoot
+import dev.anis.feature.reminders.presentation.time.ReminderTimeRoot
 import dev.anis.feature.settings.presentation.SettingsRoot
 import dev.anis.feature.settings.presentation.sensitivity.PinchSensitivityRoot
 import dev.anis.feature.tasbih.presentation.buzz.TasbihBuzzRoot
@@ -27,16 +33,28 @@ private object Routes {
     const val TASBIH_BUZZ = "tasbih/buzz"
     const val SETTINGS = "settings"
     const val PINCH_SENSITIVITY = "settings/pinch"
+    const val REMINDERS = "settings/reminders"
+    const val REMINDER_TIME = "settings/reminders/time/{${ReminderNavArgs.FIELD}}"
+    const val REMINDER_COUNT = "settings/reminders/count"
 
     fun session(session: Session) = "session/${session.name}"
     fun counter(session: Session, index: Int) = "counter/${session.name}/$index"
+    fun reminderTime(field: ReminderTimeField) = "settings/reminders/time/${field.name}"
 }
 
+/** [link] is the screen a notification asked for, opened over the home screen. */
 @Composable
-fun AnisApp() {
+fun AnisApp(link: AppLink.Target? = null) {
     AnisTheme {
         AppScaffold {
             val navController = rememberSwipeDismissableNavController()
+            LaunchedEffect(link) {
+                when (link) {
+                    is AppLink.Target.OpenSession -> navController.navigate(Routes.session(link.session))
+                    is AppLink.Target.OpenTasbih -> navController.navigate(Routes.TASBIH)
+                    null -> Unit
+                }
+            }
             SwipeDismissableNavHost(navController = navController, startDestination = Routes.HOME) {
                 composable(Routes.HOME) {
                     HomeRoot(
@@ -67,7 +85,22 @@ fun AnisApp() {
                     TasbihBuzzRoot(onDone = { navController.popBackStack() })
                 }
                 composable(Routes.SETTINGS) {
-                    SettingsRoot(onOpenPinchSensitivity = { navController.navigate(Routes.PINCH_SENSITIVITY) })
+                    SettingsRoot(
+                        onOpenPinchSensitivity = { navController.navigate(Routes.PINCH_SENSITIVITY) },
+                        onOpenReminders = { navController.navigate(Routes.REMINDERS) },
+                    )
+                }
+                composable(Routes.REMINDERS) {
+                    RemindersRoot(
+                        onPickTime = { navController.navigate(Routes.reminderTime(it)) },
+                        onPickCount = { navController.navigate(Routes.REMINDER_COUNT) },
+                    )
+                }
+                composable(Routes.REMINDER_TIME) {
+                    ReminderTimeRoot(onDone = { navController.popBackStack() })
+                }
+                composable(Routes.REMINDER_COUNT) {
+                    RandomCountRoot()
                 }
                 composable(Routes.PINCH_SENSITIVITY) {
                     PinchSensitivityRoot()

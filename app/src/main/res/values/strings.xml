@@ -59,4 +59,31 @@
     <string name="hub_count" translatable="false">%1$d/%2$d</string>
     <string name="hub_all_done_title">May Allah accept it</string>
     <string name="hub_all_done_subtitle">Today\'s adhkar are done</string>
+    <string name="reminders">Reminders</string>
+    <string name="reminder_time">Remind me at</string>
+    <string name="reminder_random">Dhikr at random times</string>
+    <string name="reminder_random_detail">⁨%1$s⁩ · ⁨%2$s⁩ – ⁨%3$s⁩</string>
+    <string name="reminder_how_many">How many a day</string>
+    <string name="reminder_from">From</string>
+    <string name="reminder_to">Until</string>
+    <string name="reminder_note">Reminders use the watch\'s sound and vibration and need no phone.</string>
+    <string name="reminder_blocked">Notifications are off for Anis. Turn them on in the watch\'s settings.</string>
+    <string name="reminder_morning_text">Time for the morning adhkar</string>
+    <string name="reminder_evening_text">Time for the evening adhkar</string>
+    <string name="reminder_dhikr_title">Dhikr</string>
+    <string name="reminder_count_it">Count it</string>
+    <string name="reminder_summary_morning">Morning ⁨%1$s⁩</string>
+    <string name="reminder_summary_evening">Evening ⁨%1$s⁩</string>
+    <string name="reminder_summary_random">Random dhikr</string>
+    <string name="reminder_turn_bezel">Turn the bezel</string>
+    <string name="reminder_fewer">Fewer</string>
+    <string name="reminder_more">More</string>
+    <plurals name="reminder_times">
+        <item quantity="one">Once</item>
+        <item quantity="other">%d times</item>
+    </plurals>
+    <plurals name="reminder_per_day">
+        <item quantity="one">time a day</item>
+        <item quantity="other">times a day</item>
+    </plurals>
 </resources>

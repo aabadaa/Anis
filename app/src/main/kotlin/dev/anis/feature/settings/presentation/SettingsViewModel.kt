@@ -6,6 +6,8 @@ import dev.anis.core.domain.AppLanguage
 import dev.anis.core.domain.LanguageRepository
 import dev.anis.core.domain.Settings
 import dev.anis.core.domain.SettingsRepository
+import dev.anis.feature.reminders.domain.ReminderRepository
+import dev.anis.feature.reminders.domain.ReminderSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,10 +19,15 @@ import kotlinx.coroutines.launch
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val languageRepository: LanguageRepository,
+    reminderRepository: ReminderRepository,
 ) : ViewModel() {
 
     val state: StateFlow<Settings> =
         settingsRepository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Settings())
+
+    /** For the Reminders row's summary. */
+    val reminders: StateFlow<ReminderSettings> =
+        reminderRepository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReminderSettings())
 
     private val _language = MutableStateFlow(languageRepository.language)
     val language: StateFlow<AppLanguage> = _language.asStateFlow()

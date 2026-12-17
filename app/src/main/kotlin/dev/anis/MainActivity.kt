@@ -4,8 +4,12 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.lifecycle.lifecycleScope
 import dev.anis.core.data.SystemLanguageRepository
+import dev.anis.feature.tasbih.domain.TasbihRepository
 import dev.anis.navigation.AnisApp
+import dev.anis.navigation.AppLink
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 
 class MainActivity : ComponentActivity() {
@@ -19,8 +23,13 @@ class MainActivity : ComponentActivity() {
         // Arabic on first launch. Set here, not in the Application, so the system recreates this
         // activity in Arabic; an activity started during the change would keep the old language.
         get<SystemLanguageRepository>().applyDefaultIfUnset()
+        // Opened from a reminder: only on a fresh start, not when the system recreates the activity.
+        val link = if (savedInstanceState == null) AppLink.read(intent) else null
+        if (link is AppLink.Target.OpenTasbih) {
+            lifecycleScope.launch { get<TasbihRepository>().selectPhrase(link.phraseId) }
+        }
         setContent {
-            AnisApp()
+            AnisApp(link)
         }
     }
 }

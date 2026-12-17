@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
@@ -29,19 +30,25 @@ import dev.anis.core.presentation.ornament.OrnateHeader
 import dev.anis.core.presentation.ornament.StarDivider
 import dev.anis.core.presentation.theme.AnisColors
 import dev.anis.core.presentation.theme.localizedNumber
+import dev.anis.feature.reminders.domain.ReminderSettings
+import dev.anis.feature.reminders.presentation.rememberTimeText
+import java.time.LocalTime
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SettingsRoot(
     onOpenPinchSensitivity: () -> Unit,
+    onOpenReminders: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
     val language by viewModel.language.collectAsStateWithLifecycle()
+    val reminders by viewModel.reminders.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     SettingsScreen(
         state = settings,
         language = language,
+        reminders = reminders,
         onAction = { action ->
             viewModel.onAction(action)
             // From Android 13 the system recreates the activity for a new language.
@@ -50,6 +57,7 @@ fun SettingsRoot(
             }
         },
         onOpenPinchSensitivity = onOpenPinchSensitivity,
+        onOpenReminders = onOpenReminders,
     )
 }
 
@@ -57,9 +65,12 @@ fun SettingsRoot(
 fun SettingsScreen(
     state: Settings,
     language: AppLanguage,
+    reminders: ReminderSettings,
     onAction: (SettingsAction) -> Unit,
     onOpenPinchSensitivity: () -> Unit,
+    onOpenReminders: () -> Unit,
 ) {
+    val timeText = rememberTimeText()
     val listState = rememberTransformingLazyColumnState()
 
     ScreenScaffold(scrollState = listState) { contentPadding ->
@@ -73,6 +84,15 @@ fun SettingsScreen(
                     frame = AnisColors.GoldFrameSoft,
                     label = { Text(stringResource(R.string.language)) },
                     secondaryLabel = { Text(stringResource(language.nameRes())) },
+                )
+            }
+            item {
+                AnisCard(
+                    onClick = onOpenReminders,
+                    label = { Text(stringResource(R.string.reminders)) },
+                    secondaryLabel = {
+                        Text(reminders.summary(timeText), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
                 )
             }
             item {
@@ -125,6 +145,17 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/** Which reminders are on, such as "Morning 6:30 AM · Random dhikr", or Off. */
+@Composable
+private fun ReminderSettings.summary(timeText: (LocalTime) -> String): String {
+    val parts = buildList {
+        if (morning) add(stringResource(R.string.reminder_summary_morning, timeText(morningTime)))
+        if (evening) add(stringResource(R.string.reminder_summary_evening, timeText(eveningTime)))
+        if (random) add(stringResource(R.string.reminder_summary_random))
+    }
+    return if (parts.isEmpty()) stringResource(R.string.off) else parts.joinToString(" · ")
 }
 
 /** The language's name in its own script, the same in either interface language. */
