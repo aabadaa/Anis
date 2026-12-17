@@ -17,7 +17,7 @@ android {
         // The release workflow passes these from the tag and the run number,
         // so every GitHub release installs as an update over the one before.
         versionCode = providers.gradleProperty("anis.versionCode").orNull?.toInt() ?: 1
-        versionName = providers.gradleProperty("anis.versionName").orNull ?: "0.1.0"
+        versionName = providers.gradleProperty("anis.versionName").orNull ?: "0.2.0"
     }
 
     // The release key never lives in the repo. CI passes it in environment variables

@@ -2,27 +2,35 @@
 
 **Anis** (أنيس) means a companion who brings comfort: a dhikr companion that stays on your wrist.
 It is an open-source tasbih and adhkar counter for **Wear OS**, built first for **Galaxy Watch**.
-Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers.
+Count with a tap, a click of the bezel or crown, or a **double pinch** of your fingers,
+and let it remind you of the morning and evening adhkar.
 
 <p align="center">
-  <img src="docs/mockups/home.png" width="190" alt="Home screen">
-  <img src="docs/mockups/session.png" width="190" alt="Morning adhkar list">
-  <img src="docs/mockups/counter.png" width="190" alt="Counter screen">
-  <img src="docs/mockups/tasbih.png" width="190" alt="Free tasbih screen">
-</p>
-<p align="center">
-  <img src="docs/mockups/ar-home.png" width="190" alt="الشاشة الرئيسية">
+  <img src="docs/mockups/ar-home.png" width="190" alt="الشاشة الرئيسية: مسبحة التسبيح وأذكار الصباح والمساء">
   <img src="docs/mockups/ar-counter.png" width="190" alt="عدّاد الأذكار">
   <img src="docs/mockups/ar-tasbih.png" width="190" alt="التسبيح">
-  <img src="docs/mockups/ar-done.png" width="190" alt="تقبّل الله">
+  <img src="docs/mockups/ar-reminder-count.png" width="190" alt="عدد التذكيرات في اليوم">
+</p>
+<p align="center">
+  <img src="docs/mockups/home.png" width="190" alt="Home screen: the tasbih, morning and evening circles">
+  <img src="docs/mockups/session.png" width="190" alt="Morning adhkar list">
+  <img src="docs/mockups/counter.png" width="190" alt="Counter screen">
+  <img src="docs/mockups/reminders.png" width="190" alt="Reminders settings">
 </p>
 
-> Screenshots from the Wear OS emulator (Small Round, API 37), in English and Arabic.
+> Screenshots from a Galaxy Watch 7, in Arabic (the default) and English.
 
 ## Features
 
-- **Morning and evening adhkar** (أذكار الصباح والمساء): 34 adhkar from *Hisn al-Muslim*, each with its repeat count.
+- **A misbaha hub for a home screen:** the tasbih, morning and evening adhkar sit in three circles, with today's
+  progress in a ring of beads round the edge and the weekday and Hijri date under the clock. Turn the bezel to
+  bring the next circle to the middle, and tap the middle one to open it.
+- **Morning and evening adhkar** (أذكار الصباح والمساء) from *Hisn al-Muslim*, each with its repeat count.
   Today's progress is saved and starts again on a new day.
+- **Reminders** (Settings → Reminders): a notification at a time you set for the morning and the evening adhkar
+  (skipped when they're already done), and a dhikr at random times, 1 to 10 a day within the hours you choose.
+  Tap the notification to start the adhkar or count that dhikr. They're all off until you turn them on, use exact
+  alarms, and come back after the watch restarts.
 - **One dhikr at a time:** a misbaha of beads fills up to the target and the watch vibrates when it's reached,
   then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
 - **An Islamic look made for a small round screen:** an illuminated design at night, with a black screen,
@@ -33,7 +41,7 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
 - **Stays with you while counting:** the screen stays on, and if it turns off when you lower your wrist,
   the watch comes back to the counter, not the watch face (an Ongoing Activity; needs the notification permission).
 - **Arabic and English** interface. Anis opens in Arabic, with Western digits (12), whatever the watch's language; switch under Settings → Language. The adhkar are always shown in Arabic.
-- **Settings:** vibration on or off, and moving on automatically when a dhikr is done.
+- **Settings:** language, reminders, vibration on or off, moving on automatically when a dhikr is done, and the pinch.
 - Works on its own, with no phone app needed.
 
 ## How counting works
@@ -44,6 +52,7 @@ Count with a tap, a click of the bezel or crown, or a **double pinch** of your f
 | Bezel or crown, one click clockwise | Counts one |
 | Bezel or crown, one click anticlockwise | Takes one back |
 | Double pinch (thumb and index finger, twice) | Counts one |
+| Bezel or crown on the home screen | Brings the next circle to the middle |
 
 All inputs go through one composable, [`CounterSurface`](app/src/main/kotlin/dev/anis/core/presentation/CounterSurface.kt),
 so new input methods plug in at one place.
@@ -87,8 +96,7 @@ Anis then shows up in the watch's app list. To update, install the newer APK the
 If you once installed Anis from Android Studio, uninstall it first (`adb uninstall dev.anis`), because a debug build
 is signed with a different key. You can turn ADB and Wireless debugging off again when you're done.
 
-## Try it
-
+## Build it yourself
 
 ### What you need
 
@@ -129,7 +137,7 @@ adb connect <watch-ip>:<debug-port>    # the port shown on the Wireless debuggin
 
 The watch and the computer need to be on the same Wi-Fi network.
 
-### 3. Check the pinch
+### 3. Check the pinch on Pixel Watch
 
 With the app open on a counter screen:
 
@@ -170,7 +178,8 @@ app/src/main/
     └── feature/
         ├── adhkar/                  morning and evening sessions and the dhikr counter
         ├── tasbih/                  free tasbih counter and its pickers
-        ├── home/
+        ├── home/                    the misbaha hub
+        ├── reminders/               morning, evening and random dhikr notifications (exact alarms)
         └── settings/
             (each feature: domain/ → data/ → presentation/, plus di/)
 app/src/test/                        unit tests (JUnit 5, AssertK, Turbine, fakes)
@@ -240,14 +249,12 @@ variables above override these. Without a keystore, the release build comes out 
 | Build | Gradle 9.6, Android Gradle plugin 9.5 |
 | SDK | `compileSdk` 37, `minSdk` 30, `targetSdk` 36 |
 
-> Version 0.1 was written without a local Android build, so the first Gradle sync may need small fixes:
-> the gesture API's names (it's still in beta) and the AndroidX versions in `gradle/libs.versions.toml`.
-
 ## Roadmap
 
 - [x] Run on Galaxy Watch
 - [ ] Run on Pixel Watch
 - [x] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
+- [x] Reminders for the morning and evening adhkar, and dhikr at random times
 - [ ] Tile and watch-face complication
 - [ ] Prayer times (مواقيت الصلاة) with settings, using [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin),
       the Kotlin version of the library [Miqat](https://github.com/HamzaSamirAmmar/miqat) uses on macOS
