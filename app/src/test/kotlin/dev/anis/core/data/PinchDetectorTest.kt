@@ -109,7 +109,12 @@ class PinchDetectorTest {
 
     @Test
     fun `single mode ignores the release jolt right after a pinch`() {
-        assertThat(single(listOf(300, 700))).containsExactly(300L)
+        assertThat(single(listOf(300, 550))).containsExactly(300L)
+    }
+
+    @Test
+    fun `single mode counts two quick pinches`() {
+        assertThat(single(listOf(300, 750))).containsExactly(300L, 750L)
     }
 
     @Test

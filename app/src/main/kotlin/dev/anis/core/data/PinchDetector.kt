@@ -111,7 +111,8 @@ class PinchDetector(private val config: Config) {
                     noiseRatio = 7f - 3f * level,
                     maxGyro = 3f,
                     taps = 1,
-                    restMs = 600,
+                    // Long enough for the fingers parting, short enough for quick pinches in a row.
+                    restMs = 350,
                 )
             } else {
                 // A short rest, so two double pinches in a row both count.
