@@ -14,6 +14,7 @@ class PinchDetectorTest {
         jolt: Float = 3f,
         gyro: Float = 0.1f,
         config: PinchDetector.Config = PinchDetector.config(single = false, sensitivity = 5),
+        gyroAt: (Long) -> Float = { gyro },
     ): List<Long> {
         val detector = PinchDetector(config)
         val hits = mutableListOf<Long>()
@@ -22,7 +23,7 @@ class PinchDetectorTest {
         while (t <= lengthMs) {
             val noise = if (i % 2 == 0) 0.02f else -0.02f
             val spike = if (joltsAtMs.any { it == t }) jolt else 0f
-            if (detector.onSample(t, noise, spike, 9.81f, gyro)) hits += t
+            if (detector.onSample(t, noise, spike, 9.81f, gyroAt(t))) hits += t
             t += 5
             i++
         }
@@ -62,6 +63,24 @@ class PinchDetectorTest {
     @Test
     fun `jolts while the wrist turns are ignored`() {
         assertThat(run(listOf(500, 750), gyro = 3f)).isEmpty()
+    }
+
+    @Test
+    fun `jolts just after the wrist turns are ignored`() {
+        val turning: (Long) -> Float = { t -> if (t in 300..450) 5f else 0.1f }
+        assertThat(run(listOf(600, 850), gyroAt = turning)).isEmpty()
+    }
+
+    @Test
+    fun `a tap before a turn does not pair with one after it`() {
+        val turning: (Long) -> Float = { t -> if (t in 300..350) 5f else 0.1f }
+        assertThat(run(listOf(250, 700), gyroAt = turning)).isEmpty()
+    }
+
+    @Test
+    fun `pinches count again once the wrist has settled`() {
+        val turning: (Long) -> Float = { t -> if (t in 300..450) 5f else 0.1f }
+        assertThat(run(listOf(1_000, 1_250), gyroAt = turning)).containsExactly(1_250L)
     }
 
     @Test
