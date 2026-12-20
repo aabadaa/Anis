@@ -10,7 +10,7 @@ import kotlin.math.sqrt
  * Each pinch sends a short, sharp jolt through the wrist. The jolt is the change between two
  * consecutive accelerometer vectors, which ignores gravity and slow arm movement. A jolt counts as
  * a tap when it stands well above the recent noise and the wrist is not turning fast, and has not
- * been for [Config.settleMs]: the jolts that end an arm movement are not taps.
+ * been moving the whole arm for [Config.settleMs]: the jolts that end an arm movement are not taps.
  *
  * In double mode, two taps 100 to 500 ms apart are one pinch. In single mode, every tap is one
  * pinch; the jolt of the fingers parting a moment later falls inside the rest time.
@@ -24,7 +24,11 @@ class PinchDetector(private val config: Config) {
         val noiseRatio: Float = 4f,
         /** Above this wrist rotation, in rad/s, the arm is moving and taps are ignored. */
         val maxGyro: Float,
-        /** After the wrist turns faster than [maxGyro], taps are ignored for this long. */
+        /**
+         * Above this wrist rotation, in rad/s, the whole arm is moving (a pinch itself turns the
+         * wrist up to 2.6), and taps are ignored for [settleMs] after it.
+         */
+        val armGyro: Float = 4f,
         val settleMs: Long = 300,
         /** Jolts closer than this are one tap. */
         val refractoryMs: Long = 70,
@@ -58,12 +62,13 @@ class PinchDetector(private val config: Config) {
         px = x; py = y; pz = z
         val jolt = sqrt(dx * dx + dy * dy + dz * dz)
 
-        if (gyro > config.maxGyro) {
+        if (gyro > config.armGyro) {
             movingUntilMs = timeMs + config.settleMs
             // A tap before the movement never pairs with one after it.
             pendingTapMs = Long.MIN_VALUE / 2
         }
-        val isTap = jolt >= config.minJolt && jolt >= config.noiseRatio * noise && timeMs >= movingUntilMs
+        val isTap = jolt >= config.minJolt && jolt >= config.noiseRatio * noise &&
+            gyro <= config.maxGyro && timeMs >= movingUntilMs
         // Taps don't raise the noise floor, or the second pinch would hide behind the first.
         if (!isTap) noise += (jolt - noise) * NOISE_SMOOTHING
 
@@ -109,7 +114,8 @@ class PinchDetector(private val config: Config) {
                     restMs = 600,
                 )
             } else {
-                Config(minJolt = singleJolt / 3f, maxGyro = 1.5f, taps = 2, restMs = 600)
+                // A short rest, so two double pinches in a row both count.
+                Config(minJolt = singleJolt / 3f, maxGyro = 1.5f, taps = 2, restMs = 400)
             }
         }
 

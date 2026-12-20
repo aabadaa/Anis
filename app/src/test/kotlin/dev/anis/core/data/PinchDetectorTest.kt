@@ -66,6 +66,17 @@ class PinchDetectorTest {
     }
 
     @Test
+    fun `two double pinches close together both count`() {
+        assertThat(run(listOf(300, 550, 1_000, 1_250))).containsExactly(550L, 1_250L)
+    }
+
+    @Test
+    fun `the small wrist turn of a pinch does not hide the next pinch`() {
+        val pinchTurn: (Long) -> Float = { t -> if (t in 560..600) 2.6f else 0.1f }
+        assertThat(run(listOf(300, 550, 1_000, 1_250), gyroAt = pinchTurn)).containsExactly(550L, 1_250L)
+    }
+
+    @Test
     fun `jolts just after the wrist turns are ignored`() {
         val turning: (Long) -> Float = { t -> if (t in 300..450) 5f else 0.1f }
         assertThat(run(listOf(600, 850), gyroAt = turning)).isEmpty()
