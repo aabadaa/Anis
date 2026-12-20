@@ -1,5 +1,8 @@
 package dev.anis.core.presentation.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -11,6 +14,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Typography
 import dev.anis.R
@@ -120,4 +124,11 @@ object AnisType {
 
     /** The count on the free tasbih, the largest thing on its screen. */
     val CountLarge = kufi.copy(fontSize = 40.sp, lineHeight = 52.sp)
+}
+
+/** A count drawn as a thin bronze outline, for a dimmed counting screen. */
+@Composable
+fun TextStyle.outlined(): TextStyle {
+    val width = with(LocalDensity.current) { 1.dp.toPx() }
+    return copy(color = AnisColors.DimGold, drawStyle = Stroke(width = width))
 }

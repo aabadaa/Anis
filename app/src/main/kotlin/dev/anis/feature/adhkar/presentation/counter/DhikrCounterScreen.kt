@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -46,6 +47,7 @@ import androidx.wear.compose.material3.Text
 import dev.anis.R
 import dev.anis.core.presentation.CounterSurface
 import dev.anis.core.presentation.CountingSession
+import dev.anis.core.presentation.LocalDimmed
 import dev.anis.core.presentation.ObserveAsEvents
 import dev.anis.core.presentation.fadingEdges
 import dev.anis.core.presentation.ornament.MisbahaRing
@@ -57,6 +59,7 @@ import dev.anis.core.presentation.theme.AnisType
 import dev.anis.core.presentation.theme.BeadTint
 import dev.anis.core.presentation.theme.anisGoldButtonColors
 import dev.anis.core.presentation.theme.localizedNumber
+import dev.anis.core.presentation.theme.outlined
 import dev.anis.feature.adhkar.domain.Session
 import dev.anis.feature.adhkar.presentation.beadTint
 import dev.anis.feature.adhkar.presentation.doneSubtitleRes
@@ -115,6 +118,7 @@ private fun DhikrCounterContent(
     }
     val dhikr = state.dhikr ?: return
     val tint = session.beadTint
+    val dimmed = LocalDimmed.current
 
     ScreenScaffold { _ ->
         CounterSurface(
@@ -130,7 +134,7 @@ private fun DhikrCounterContent(
                 text = stringResource(R.string.position_format, state.index + 1, state.total),
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 25.dp),
                 style = MaterialTheme.typography.labelSmall,
-                color = AnisColors.Parchment,
+                color = if (dimmed) AnisColors.DimText else AnisColors.Parchment,
             )
             AnimatedContent(
                 targetState = dhikr,
@@ -142,7 +146,7 @@ private fun DhikrCounterContent(
                 contentKey = { it.id },
                 label = "dhikr",
             ) { shown ->
-                DhikrText(shown.text)
+                DhikrText(shown.text, if (dimmed) AnisColors.DimText else AnisColors.Ivory)
             }
             Box(
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp).height(40.dp),
@@ -156,7 +160,7 @@ private fun DhikrCounterContent(
 
 /** The dhikr itself, centred when short and scrolling with soft edges when long. */
 @Composable
-private fun DhikrText(text: String) {
+private fun DhikrText(text: String, color: Color) {
     val scroll = rememberScrollState()
     Box(
         modifier = Modifier.fillMaxSize().fadingEdges(scroll).verticalScroll(scroll),
@@ -166,7 +170,7 @@ private fun DhikrText(text: String) {
             text = text,
             modifier = Modifier.padding(vertical = 4.dp),
             style = AnisType.Dhikr,
-            color = AnisColors.Ivory,
+            color = color,
         )
     }
 }
@@ -174,6 +178,7 @@ private fun DhikrText(text: String) {
 /** "3 / 7" with the count gilded. It swells as it changes, and a khatam blooms behind it at the target. */
 @Composable
 private fun CountLabel(count: Int, target: Int, tint: BeadTint) {
+    val dimmed = LocalDimmed.current
     val bloom by animateFloatAsState(
         targetValue = if (count >= target) 1f else 0f,
         animationSpec = tween(600, easing = FastOutSlowInEasing),
@@ -189,7 +194,7 @@ private fun CountLabel(count: Int, target: Int, tint: BeadTint) {
         }
     }
     Box(contentAlignment = Alignment.Center) {
-        if (bloom > 0f) {
+        if (bloom > 0f && !dimmed) {
             Canvas(
                 Modifier
                     .size(58.dp)
@@ -216,13 +221,13 @@ private fun CountLabel(count: Int, target: Int, tint: BeadTint) {
                         scaleX = pop.value
                         scaleY = pop.value
                     },
-                style = AnisType.Count.copy(brush = AnisColors.GoldLeaf),
+                style = if (dimmed) AnisType.Count.outlined() else AnisType.Count.copy(brush = AnisColors.GoldLeaf),
             )
             Text(
                 text = "/ " + localizedNumber(target),
                 modifier = Modifier.alignByBaseline().padding(start = 4.dp),
                 style = AnisType.CountTarget,
-                color = AnisColors.Parchment,
+                color = if (dimmed) AnisColors.DimText else AnisColors.Parchment,
             )
         }
     }
