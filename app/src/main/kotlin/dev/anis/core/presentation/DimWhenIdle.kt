@@ -31,15 +31,21 @@ val LocalDimmed = compositionLocalOf { false }
  * battery while the screen is kept on. It lowers the window's brightness and tells [content],
  * through [LocalDimmed], to draw its outline look. A touch or a turn brightens it again and still
  * reaches [content], so it counts as usual; a pinch counts without brightening it.
- * It starts bright each time the screen comes back to the front.
+ * It starts bright each time the screen comes back to the front, and is always dimmed in the
+ * watch's ambient mode ([LocalAmbient]).
  */
 @Composable
 fun DimWhenIdle(
     timeoutMillis: Long = DIM_AFTER_MILLIS,
     content: @Composable () -> Unit,
 ) {
+    val ambient = LocalAmbient.current
+    ambient?.CountingScreenOpen()
+    val inAmbient = ambient?.isAmbient == true
     var wakes by remember { mutableIntStateOf(0) }
     var dimmed by remember { mutableStateOf(false) }
+    // Back from ambient (the palm lifted, or a tap): bright again for a fresh 5 seconds.
+    LaunchedEffect(inAmbient) { if (!inAmbient) wakes++ }
     LaunchedEffect(wakes) {
         dimmed = false
         delay(timeoutMillis)
@@ -49,7 +55,8 @@ fun DimWhenIdle(
         wakes++
         onPauseOrDispose { }
     }
-    DimWindow(dimmed)
+    // In ambient the system sets the brightness itself.
+    DimWindow(dimmed && !inAmbient)
 
     Box(
         modifier = Modifier
@@ -67,7 +74,7 @@ fun DimWhenIdle(
                 false
             },
     ) {
-        CompositionLocalProvider(LocalDimmed provides dimmed) { content() }
+        CompositionLocalProvider(LocalDimmed provides (dimmed || inAmbient)) { content() }
     }
 }
 
