@@ -30,8 +30,9 @@ import dev.anis.core.presentation.theme.anisGoldButtonColors
 import org.koin.compose.koinInject
 
 /**
- * Wraps a counting screen: keeps the screen on and, with notification permission, shows the
- * ongoing notification that brings the watch back here after the screen turns off.
+ * Wraps a counting screen: keeps the screen on, dims it after a few quiet seconds ([DimWhenIdle])
+ * and, with notification permission, shows the ongoing notification that brings the watch back
+ * here after the screen turns off.
  * The first time any counting screen opens, it first explains why and then asks once.
  */
 @Composable
@@ -67,7 +68,7 @@ fun CountingSession(
             },
         )
     } else {
-        content()
+        DimWhenIdle(content = content)
     }
 }
 

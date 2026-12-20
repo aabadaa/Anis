@@ -32,6 +32,7 @@ import androidx.wear.compose.material3.Text
 import dev.anis.R
 import dev.anis.core.presentation.CounterSurface
 import dev.anis.core.presentation.CountingSession
+import dev.anis.core.presentation.LocalDimmed
 import dev.anis.core.presentation.ObserveAsEvents
 import dev.anis.core.presentation.ornament.BellGlyph
 import dev.anis.core.presentation.ornament.MisbahaRing
@@ -43,6 +44,7 @@ import dev.anis.core.presentation.theme.AnisType
 import dev.anis.core.presentation.theme.BeadTints
 import dev.anis.core.presentation.theme.anisCardColors
 import dev.anis.core.presentation.theme.localizedNumber
+import dev.anis.core.presentation.theme.outlined
 import dev.anis.feature.tasbih.domain.TasbihState
 import org.koin.androidx.compose.koinViewModel
 
@@ -97,6 +99,7 @@ private fun TasbihContent(
     onAction: (TasbihAction) -> Unit,
 ) {
     val reset = rememberConfirmState()
+    val dimmed = LocalDimmed.current
 
     ScreenScaffold { _ ->
         CounterSurface(
@@ -120,20 +123,32 @@ private fun TasbihContent(
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val unit = maxHeight.value / 192f
                 fun at(dp: Int): Dp = (dp * unit).dp
-                CompactButton(
-                    onClick = { onAction(TasbihAction.OnPhraseClick) },
-                    modifier = Modifier.align(Alignment.TopCenter).padding(top = at(21)).widthIn(max = at(116)),
-                    colors = anisCardColors(),
-                    border = BorderStroke(1.dp, AnisColors.Emerald.copy(alpha = 0.5f)),
-                    label = {
-                        Text(
-                            text = state.phrase.text,
-                            style = AnisType.Phrase,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                )
+                if (dimmed) {
+                    // Only the words, in a soft grey: the chip and its frame stay dark.
+                    Text(
+                        text = state.phrase.text,
+                        modifier = Modifier.align(Alignment.TopCenter).padding(top = at(26)).widthIn(max = at(116)),
+                        style = AnisType.Phrase,
+                        color = AnisColors.DimText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else {
+                    CompactButton(
+                        onClick = { onAction(TasbihAction.OnPhraseClick) },
+                        modifier = Modifier.align(Alignment.TopCenter).padding(top = at(21)).widthIn(max = at(116)),
+                        colors = anisCardColors(),
+                        border = BorderStroke(1.dp, AnisColors.Emerald.copy(alpha = 0.5f)),
+                        label = {
+                            Text(
+                                text = state.phrase.text,
+                                style = AnisType.Phrase,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                    )
+                }
                 Box(
                     modifier = Modifier.align(Alignment.TopCenter).padding(top = at(60)).height(at(52)),
                     contentAlignment = Alignment.Center,
@@ -141,7 +156,7 @@ private fun TasbihContent(
                     hint {
                         Text(
                             text = localizedNumber(state.count),
-                            style = AnisType.CountLarge.copy(brush = AnisColors.GoldLeaf),
+                            style = if (dimmed) AnisType.CountLarge.outlined() else AnisType.CountLarge.copy(brush = AnisColors.GoldLeaf),
                         )
                     }
                 }
@@ -158,12 +173,17 @@ private fun TasbihContent(
                     },
                     modifier = Modifier.align(Alignment.TopCenter).padding(top = at(113), start = at(16), end = at(16)),
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (reset.armed) AnisColors.Coral else AnisColors.Parchment,
+                    color = when {
+                        reset.armed -> AnisColors.Coral
+                        dimmed -> AnisColors.DimText
+                        else -> AnisColors.Parchment
+                    },
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Row(
+                // Hidden while dimmed, so a tap in the dark only counts.
+                if (!dimmed) Row(
                     modifier = Modifier.align(Alignment.TopCenter).padding(top = at(131)),
                     horizontalArrangement = Arrangement.spacedBy(at(8)),
                 ) {

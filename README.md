@@ -40,6 +40,10 @@ and let it remind you of the morning and evening adhkar.
 - **Hands-free counting:** tap, bezel, crown or double pinch (see below).
 - **Stays with you while counting:** the screen stays on, and if it turns off when you lower your wrist,
   the watch comes back to the counter, not the watch face (an Ongoing Activity; needs the notification permission).
+- **Dims while you count:** after 5 seconds without a touch, a counting screen drops to low brightness and an
+  outline look to save battery, and the pinch still counts. A tap or a bezel click brightens it again (and counts).
+  With the watch's Always On Display on, covering the screen with your palm shows the dimmed counter instead of
+  turning the screen off ([see below](#dimmed-while-counting)).
 - **Arabic and English** interface. Anis opens in Arabic, with Western digits (12), whatever the watch's language; switch under Settings → Language. The adhkar are always shown in Arabic.
 - **Settings:** language, reminders, vibration on or off, moving on automatically when a dhikr is done, and the pinch.
 - Works on its own, with no phone app needed.
@@ -56,6 +60,22 @@ and let it remind you of the morning and evening adhkar.
 
 All inputs go through one composable, [`CounterSurface`](app/src/main/kotlin/dev/anis/core/presentation/CounterSurface.kt),
 so new input methods plug in at one place.
+
+### Dimmed while counting
+
+<p align="center">
+  <img src="docs/mockups/ar-tasbih-bright.png" width="190" alt="التسبيح بإضاءة كاملة">
+  <img src="docs/mockups/ar-tasbih-dim.png" width="190" alt="التسبيح خافتًا بعد ٥ ثوانٍ دون لمس">
+  <img src="docs/mockups/ar-counter-dim.png" width="190" alt="عدّاد الأذكار خافتًا">
+</p>
+
+A counting screen keeps the screen on so the pinch keeps working, which is where the battery goes. So after
+**5 seconds without a touch** or a bezel turn it dims: the brightness drops to about 15% (never above your own),
+the beads, the count and the words turn into thin outlines in soft colours, and the tasbih hides its buttons so a
+tap in the dark only counts. A pinch counts without waking it; a tap or a bezel click brightens it and counts.
+
+With **Always On Display** turned on in the watch's settings, covering the screen with your palm puts Anis in the
+watch's ambient mode, and the counting screen stays visible in this dimmed look instead of going black.
 
 ### About the pinch
 

@@ -36,6 +36,11 @@ object AnisColors {
     val CoralLight = Color(0xFFFFDAD3)
     val CoralDeep = Color(0xFF7A2417)
 
+    /** The dimmed counting screen: soft bronze for the count, a warm grey for words, dark lines. */
+    val DimGold = Bronze
+    val DimText = Color(0xFF8F8770)
+    val DimLine = Color(0xFF3A4A45)
+
     /** Card surfaces: near-black with a trace of emerald. */
     val InkLow = Color(0xFF12211D)
     val Ink = Color(0xFF1A2D28)

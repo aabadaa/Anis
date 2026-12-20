@@ -1,5 +1,6 @@
 package dev.anis.core.presentation
 
+import android.os.SystemClock
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.Lifecycle
@@ -55,8 +58,20 @@ fun CounterSurface(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.(hint: @Composable (@Composable () -> Unit) -> Unit) -> Unit,
 ) {
-    val count by rememberUpdatedState(onCount)
-    val undo by rememberUpdatedState(onUndo)
+    val countNow by rememberUpdatedState(onCount)
+    val undoNow by rememberUpdatedState(onUndo)
+
+    // A touch, a bezel click and the vibration that follows them jolt the wrist like a pinch, so the
+    // motion pinch is ignored while a finger is on the screen and for a moment after a tap or click.
+    val quiet = remember { QuietWindow() }
+    val count = {
+        quiet.hold(QUIET_AFTER_COUNT_MS)
+        countNow()
+    }
+    val undo = {
+        quiet.hold(QUIET_AFTER_COUNT_MS)
+        undoNow()
+    }
 
     val interactionSource = remember { MutableInteractionSource() }
     val gestureConfig = rememberOneHandedGestureConfiguration(action = OneHandedGestureAction.Primary)
@@ -81,13 +96,22 @@ fun CounterSurface(
         val (single, sensitivity) = pinchMode ?: return@LaunchedEffect
         if (!platformGesture) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                pinchSensor.pinches(single, sensitivity).collect { count() }
+                // The detector's own rest already covers the tick after a pinch, so quick pinches still count.
+                pinchSensor.pinches(single, sensitivity).collect { if (!quiet.active) countNow() }
             }
         }
     }
 
     Box(
         modifier = modifier
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        quiet.set(if (event.changes.any { it.pressed }) TOUCH_HOLD_MS else QUIET_AFTER_COUNT_MS)
+                    }
+                }
+            }
             .onRotaryScrollEvent { event ->
                 when (rotary.step(event.verticalScrollPixels)) {
                     1 -> count()
@@ -126,3 +150,26 @@ fun CounterSurface(
         }
     }
 }
+
+/** A time until which motion pinches are ignored. */
+private class QuietWindow {
+    private var untilMs = 0L
+
+    val active: Boolean get() = SystemClock.uptimeMillis() < untilMs
+
+    /** Ignores pinches for at least [forMs] from now. */
+    fun hold(forMs: Long) {
+        untilMs = maxOf(untilMs, SystemClock.uptimeMillis() + forMs)
+    }
+
+    /** Ignores pinches for exactly [forMs] from now, ending a longer hold early. */
+    fun set(forMs: Long) {
+        untilMs = SystemClock.uptimeMillis() + forMs
+    }
+}
+
+/** Long enough for the vibration of a target (320 ms) and the wrist settling after it. */
+private const val QUIET_AFTER_COUNT_MS = 450L
+
+/** While a finger is down; renewed by every move, and replaced by [QUIET_AFTER_COUNT_MS] on lift. */
+private const val TOUCH_HOLD_MS = 2_000L

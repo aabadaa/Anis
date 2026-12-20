@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.anis.core.presentation.LocalDimmed
 import dev.anis.core.presentation.theme.AnisColors
 import dev.anis.core.presentation.theme.BeadTint
 import kotlin.math.PI
@@ -59,7 +60,7 @@ data class RingFill(val filled: Int, val of: Int, val complete: Boolean) {
  * Up to [MAX_BEADS] it is a string of beads, one per count; above that a thread with a bead that
  * moves along it. It leaves [gapDegrees] open at the top for the clock, fills clockwise like a
  * clockwise bezel click, swells each bead as it is counted, and sends a glow round the ring when
- * the target is reached.
+ * the target is reached. With [outline], as on a dimmed counting screen, it is drawn in thin lines only.
  */
 @Composable
 fun MisbahaRing(
@@ -70,6 +71,7 @@ fun MisbahaRing(
     gapDegrees: Float = 56f,
     emptyBead: Color = AnisColors.InkHigh,
     celebrateOnStart: Boolean = false,
+    outline: Boolean = LocalDimmed.current,
 ) {
     val fill = RingFill.of(count, target)
     val shown = remember { Animatable(fill.filled.toFloat()) }
@@ -101,7 +103,9 @@ fun MisbahaRing(
         val span = 360f - gapDegrees
         val start = -90f + gapDegrees / 2
         val outer = size.minDimension / 2 - 2.dp.toPx()
-        if (fill.usesBeads) {
+        if (outline) {
+            drawOutlineRing(shown.value, fill, start, span, outer, tint)
+        } else if (fill.usesBeads) {
             val next = if (!fill.complete && fill.filled < fill.of) fill.filled else -1
             drawBeadRing(shown.value, fill.of, next, start, span, outer, tint, emptyBead, sweep.value)
         } else {
@@ -196,4 +200,44 @@ private fun DrawScope.drawThreadRing(
     // The bead swells as it moves on by one count.
     val pop = 1f + 0.22f * sin(PI * (shown - floor(shown))).toFloat()
     drawBead(center.onCircle(ring, start + span * fraction), headRadius * pop, tint)
+}
+
+/**
+ * The dimmed ring: a dark thread with hollow beads, the counted ones ringed in the stone's colour;
+ * above [MAX_BEADS], the thread is traced in that colour up to the count. Few lit pixels, no glow.
+ */
+private fun DrawScope.drawOutlineRing(
+    shown: Float,
+    fill: RingFill,
+    start: Float,
+    span: Float,
+    outer: Float,
+    tint: BeadTint,
+) {
+    val line = 1.dp.toPx()
+    val maxRadius = if (fill.usesBeads) 6.dp.toPx() else 5.5.dp.toPx()
+    val arc = (2 * PI * (outer - maxRadius) * span / 360f).toFloat()
+    val radius = if (fill.usesBeads) min(maxRadius, arc / fill.of * 0.36f) else maxRadius
+    val ring = outer - radius
+    val topLeft = Offset(center.x - ring, center.y - ring)
+    val arcSize = Size(ring * 2, ring * 2)
+    drawArc(AnisColors.DimLine, start, span, false, topLeft, arcSize, style = Stroke(width = line, cap = StrokeCap.Round))
+    if (fill.usesBeads) {
+        for (i in 0 until fill.of) {
+            val p = center.onCircle(ring, start + span * (i + 0.5f) / fill.of)
+            val counted = shown - i >= 0.5f
+            drawCircle(
+                color = if (counted) tint.base else AnisColors.DimLine,
+                radius = radius - line,
+                center = p,
+                style = Stroke(width = if (counted) line * 1.3f else line),
+            )
+        }
+    } else {
+        val fraction = (shown / fill.of).coerceIn(0f, 1f)
+        if (fraction > 0f) {
+            drawArc(tint.base, start, span * fraction, false, topLeft, arcSize, style = Stroke(width = line * 1.5f, cap = StrokeCap.Round))
+        }
+        drawCircle(tint.base, radius - line, center.onCircle(ring, start + span * fraction), style = Stroke(width = line * 1.3f))
+    }
 }

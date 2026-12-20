@@ -1,11 +1,17 @@
 package dev.anis.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import dev.anis.core.presentation.LocalAmbient
 import dev.anis.core.presentation.theme.AnisTheme
 import dev.anis.feature.adhkar.domain.Session
 import dev.anis.feature.adhkar.presentation.AdhkarNavArgs
@@ -107,5 +113,15 @@ fun AnisApp(link: AppLink.Target? = null) {
                 }
             }
         }
+        AmbientCover()
+    }
+}
+
+/** In ambient, every screen but a counting screen goes black, so nothing bright stays lit. */
+@Composable
+private fun AmbientCover() {
+    val ambient = LocalAmbient.current ?: return
+    if (ambient.isAmbient && !ambient.counting) {
+        Box(Modifier.fillMaxSize().background(Color.Black))
     }
 }
