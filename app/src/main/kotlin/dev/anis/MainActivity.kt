@@ -48,9 +48,9 @@ class MainActivity : ComponentActivity() {
         // Arabic on first launch. Set here, not in the Application, so the system recreates this
         // activity in Arabic; an activity started during the change would keep the old language.
         get<SystemLanguageRepository>().applyDefaultIfUnset()
-        // Opened from a reminder: only on a fresh start, not when the system recreates the activity.
-        val link = if (savedInstanceState == null) AppLink.read(intent) else null
-        if (link is AppLink.Target.OpenTasbih) {
+        // Opened from a reminder or a widget. AnisApp opens it once, also if the activity is recreated.
+        val link = AppLink.read(intent)
+        if (link is AppLink.Target.OpenTasbih && savedInstanceState == null) {
             lifecycleScope.launch { get<TasbihRepository>().selectPhrase(link.phraseId) }
         }
         setContent {

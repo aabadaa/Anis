@@ -31,6 +31,10 @@ and let it remind you of the morning and evening adhkar.
   (skipped when they're already done), and a dhikr at random times, 1 to 10 a day within the hours you choose.
   Tap the notification to start the adhkar or count that dhikr. They're all off until you turn them on, use exact
   alarms, and come back after the watch restarts.
+- **Prayer times** (مواقيت الصلاة) on the watch face, in a tile and in the app: the next prayer with the time left,
+  and all six times of the day. They're worked out on the watch with no internet, and stay right by themselves for as
+  long as you like without opening Anis. Set your city under Settings → Prayer times setup, from the watch's location
+  or from a list; the calculation method follows the country and can be changed ([more](#prayer-times)).
 - **One dhikr at a time:** a misbaha of beads fills up to the target and the watch vibrates when it's reached,
   then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
 - **An Islamic look made for a small round screen:** an illuminated design at night, with a black screen,
@@ -45,7 +49,7 @@ and let it remind you of the morning and evening adhkar.
   With the watch's Always On Display on, covering the screen with your palm shows the dimmed counter instead of
   turning the screen off ([see below](#dimmed-while-counting)).
 - **Arabic and English** interface. Anis opens in Arabic, with Western digits (12), whatever the watch's language; switch under Settings → Language. The adhkar are always shown in Arabic.
-- **Settings:** language, reminders, vibration on or off, moving on automatically when a dhikr is done, and the pinch.
+- **Settings:** language, reminders, prayer times, vibration on or off, moving on automatically when a dhikr is done, and the pinch.
 - Works on its own, with no phone app needed.
 
 ## How counting works
@@ -92,6 +96,32 @@ The system sends the watch's *primary action* gesture to the app, and on Pixel W
   bezel; that screen lights a star for each pinch it feels, so you can test while you tune.
   Samsung's own pinch service is closed to other apps, which is why Anis doesn't use it.
 - The counting screens keep the screen on, because the system doesn't send the gesture while the screen is off or dimmed.
+
+## Prayer times
+
+Set your city first: *Settings → Prayer times setup*. Anis asks for the location only if you tap
+*Use the watch's location*, once and approximately. The times are worked out on the watch, and your city stays there.
+
+- **On the watch face:** touch and hold the watch face, tap *Customize* and then a slot, and pick Anis. Which of
+  these a slot offers depends on the watch face:
+
+  | Widget | Shows | Slots |
+  |---|---|---|
+  | Time left to prayer | Dhuhr 3:28 | circles, lines, wide |
+  | Time left, with a gauge | a ring or bar that fills up to the prayer, its icon, 3:28 | circles and edges with a gauge |
+  | Prayer time | Dhuhr 12:35 | circles, lines, wide, and slots for a picture or an icon |
+  | Sunrise and sunset | Sunrise 7:36 · Maghrib 5:32 | lines, edges, wide; in a circle the next of the two |
+  | Today's prayers | Dhuhr 12:35 · Asr 3:14 | lines, edges, wide |
+  | Today's prayers, drawn | the five prayers side by side, the next in gold | wide slots for a picture |
+
+- **In a tile:** swipe left from the watch face to the end, tap *Add tiles*, and pick Prayer times.
+
+Every time the watch asks, the times are worked out from your saved city for the next two days. The watch asks every
+few hours, at each prayer, and after a restart, an update, or a change of clock or time zone.
+
+Methods: Muslim World League, Umm al-Qura, Egyptian, Karachi, Dubai, Qatar, Kuwait, Singapore, Turkey, North America
+and Moonsighting Committee. The Tehran method isn't in the library, so Iran gets the Muslim World League. Compare with
+your local mosque, which may add a few minutes of its own.
 
 ## Install it on your watch
 
@@ -185,6 +215,7 @@ If `get-supported-actions` returns nothing on a Galaxy Watch, that watch doesn't
 ```
 app/src/main/
 ├── assets/adhkar.json               adhkar text and counts (built by scripts/build_adhkar_asset.py)
+├── assets/cities.tsv                cities for the prayer times (built by scripts/build_cities_asset.py)
 └── kotlin/dev/anis/
     ├── AnisApplication.kt           starts Koin with every module
     ├── navigation/                  the Wear nav host and routes
@@ -200,12 +231,14 @@ app/src/main/
         ├── tasbih/                  free tasbih counter and its pickers
         ├── home/                    the misbaha hub
         ├── reminders/               morning, evening and random dhikr notifications (exact alarms)
+        ├── prayertimes/             prayer times, and widget/: the watch face complications and the tile
         └── settings/
             (each feature: domain/ → data/ → presentation/, plus di/)
 app/src/test/                        unit tests (JUnit 5, AssertK, Turbine, fakes)
 openspec/                            behaviour specs and change proposals (OpenSpec)
 scripts/
 ├── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
+├── build_cities_asset.py            rebuilds cities.tsv from Miqat's GeoNames cities
 └── draw_icons.py                    redraws the launcher and notification icons
 ```
 
@@ -263,6 +296,8 @@ variables above override these. Without a keystore, the release build comes out 
 | --- | --- |
 | Language | Kotlin 2.5 |
 | UI | Compose for Wear OS 1.7 (Material 3), Wear Compose Navigation |
+| Widgets | Wear complications 1.3, Tiles 1.6 with ProtoLayout 1.4 |
+| Prayer times | adhan-kotlin 0.0.7 |
 | Storage | Jetpack DataStore (Preferences) |
 | DI | Koin 4.2 |
 | Tests | JUnit 5, AssertK, Turbine, kotlinx-coroutines-test |
@@ -275,9 +310,8 @@ variables above override these. Without a keystore, the release build comes out 
 - [ ] Run on Pixel Watch
 - [x] Our own sensor-based pinch detector for watches without the Wear OS 7 gesture framework
 - [x] Reminders for the morning and evening adhkar, and dhikr at random times
-- [ ] Tile and watch-face complication
-- [ ] Prayer times (مواقيت الصلاة) with settings, using [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin),
-      the Kotlin version of the library [Miqat](https://github.com/HamzaSamirAmmar/miqat) uses on macOS
+- [x] Prayer times (مواقيت الصلاة) with a tile and watch face complications
+- [ ] The prayer tile as a Wear OS 7 widget, once its library is stable
 - [ ] Phone companion app through the Wearable Data Layer
 
 ## Contributing
@@ -294,6 +328,10 @@ python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/ma
 - Adhkar text and counts: [Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB)
   by Seen Arabic, MIT license (copy in [`app/src/main/assets/adhkar-LICENSE.txt`](app/src/main/assets/adhkar-LICENSE.txt)).
   Sourced from *Hisn al-Muslim* by Sheikh Sa'id bin Ali bin Wahf Al-Qahtani.
+- Prayer times: [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin) by Batoul Apps, MIT license.
+- Cities: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), taken from
+  [Miqat](https://github.com/HamzaSamirAmmar/miqat) by Hamza Ammar (MIT) and trimmed for the watch
+  (details in [`app/src/main/assets/cities-LICENSE.txt`](app/src/main/assets/cities-LICENSE.txt)).
 - Fonts, all under the [SIL Open Font License 1.1](https://openfontlicense.org):
   [Amiri](https://github.com/aliftype/amiri) and [Noto Kufi Arabic](https://github.com/notofonts/arabic)
   in the app (licences in [`app/src/main/assets`](app/src/main/assets)), and
@@ -301,5 +339,5 @@ python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/ma
 
 ## License
 
-Anis is released under the [MIT License](LICENSE). The adhkar data and the fonts keep their own
+Anis is released under the [MIT License](LICENSE). The adhkar data, the cities and the fonts keep their own
 licences, listed under Credits.

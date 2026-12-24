@@ -9,6 +9,12 @@ import dev.anis.feature.adhkar.domain.Dhikr
 import dev.anis.feature.adhkar.domain.Period
 import dev.anis.feature.adhkar.domain.Session
 import dev.anis.feature.adhkar.domain.SessionProgressRepository
+import dev.anis.feature.prayertimes.domain.City
+import dev.anis.feature.prayertimes.domain.CityRepository
+import dev.anis.feature.prayertimes.domain.PrayerMethod
+import dev.anis.feature.prayertimes.domain.PrayerSettings
+import dev.anis.feature.prayertimes.domain.PrayerSettingsRepository
+import dev.anis.feature.prayertimes.domain.PrayerWidgets
 import dev.anis.feature.reminders.domain.ReminderRepository
 import dev.anis.feature.reminders.domain.ReminderScheduler
 import dev.anis.feature.reminders.domain.ReminderSettings
@@ -108,5 +114,27 @@ class FakeReminderScheduler : ReminderScheduler {
     val scheduled = mutableListOf<ReminderSettings>()
     override fun schedule(settings: ReminderSettings) {
         scheduled += settings
+    }
+}
+
+class FakePrayerSettingsRepository(initial: PrayerSettings = PrayerSettings()) : PrayerSettingsRepository {
+    val flow = MutableStateFlow(initial)
+    override val settings: Flow<PrayerSettings> = flow
+    override suspend fun setCity(city: City) = flow.update { it.copy(city = city) }
+    override suspend fun setMethod(method: PrayerMethod?) = flow.update { it.copy(chosenMethod = method) }
+    override suspend fun setHanafiAsr(hanafi: Boolean) = flow.update { it.copy(hanafiAsr = hanafi) }
+}
+
+class FakeCityRepository(private val cities: List<City>) : CityRepository {
+    override suspend fun all(): List<City> = cities
+}
+
+/** Counts the refreshes instead of reaching the watch face and the tile. */
+class FakePrayerWidgets : PrayerWidgets {
+    var refreshes = 0
+        private set
+
+    override suspend fun refresh() {
+        refreshes++
     }
 }

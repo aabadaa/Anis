@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PrayerGlyph's drawing of fajr, for the widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M0.96,17.04 L23.04,17.04" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.68" android:strokeLineCap="round" android:pathData="M8.39,15.73 A3.84,3.84 0 0,1 15.61,15.73" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.68" android:strokeLineCap="round" android:pathData="M4.56,14.33 A7.92,7.92 0 0,1 19.44,14.33" />
+</vector>

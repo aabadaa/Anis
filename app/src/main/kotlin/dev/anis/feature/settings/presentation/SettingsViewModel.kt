@@ -6,6 +6,9 @@ import dev.anis.core.domain.AppLanguage
 import dev.anis.core.domain.LanguageRepository
 import dev.anis.core.domain.Settings
 import dev.anis.core.domain.SettingsRepository
+import dev.anis.feature.prayertimes.domain.PrayerSettings
+import dev.anis.feature.prayertimes.domain.PrayerSettingsRepository
+import dev.anis.feature.prayertimes.domain.PrayerWidgets
 import dev.anis.feature.reminders.domain.ReminderRepository
 import dev.anis.feature.reminders.domain.ReminderSettings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +23,8 @@ class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val languageRepository: LanguageRepository,
     reminderRepository: ReminderRepository,
+    prayerRepository: PrayerSettingsRepository,
+    private val prayerWidgets: PrayerWidgets,
 ) : ViewModel() {
 
     val state: StateFlow<Settings> =
@@ -28,6 +33,10 @@ class SettingsViewModel(
     /** For the Reminders row's summary. */
     val reminders: StateFlow<ReminderSettings> =
         reminderRepository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReminderSettings())
+
+    /** For the prayer times rows: the city and the method. */
+    val prayers: StateFlow<PrayerSettings> =
+        prayerRepository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PrayerSettings())
 
     private val _language = MutableStateFlow(languageRepository.language)
     val language: StateFlow<AppLanguage> = _language.asStateFlow()
@@ -42,6 +51,8 @@ class SettingsViewModel(
             is SettingsAction.OnLanguageChange -> {
                 languageRepository.setLanguage(action.language)
                 _language.value = action.language
+                // The widgets are drawn in the app's language.
+                viewModelScope.launch { prayerWidgets.refresh() }
             }
         }
     }

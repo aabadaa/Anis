@@ -30,6 +30,8 @@ import dev.anis.core.presentation.ornament.OrnateHeader
 import dev.anis.core.presentation.ornament.StarDivider
 import dev.anis.core.presentation.theme.AnisColors
 import dev.anis.core.presentation.theme.localizedNumber
+import dev.anis.feature.prayertimes.domain.PrayerSettings
+import dev.anis.feature.prayertimes.presentation.setup.methodName
 import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.feature.reminders.presentation.rememberTimeText
 import java.time.LocalTime
@@ -39,16 +41,20 @@ import org.koin.androidx.compose.koinViewModel
 fun SettingsRoot(
     onOpenPinchSensitivity: () -> Unit,
     onOpenReminders: () -> Unit,
+    onOpenPrayerTimes: () -> Unit,
+    onOpenPrayerSetup: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
     val language by viewModel.language.collectAsStateWithLifecycle()
     val reminders by viewModel.reminders.collectAsStateWithLifecycle()
+    val prayers by viewModel.prayers.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     SettingsScreen(
         state = settings,
         language = language,
         reminders = reminders,
+        prayers = prayers,
         onAction = { action ->
             viewModel.onAction(action)
             // From Android 13 the system recreates the activity for a new language.
@@ -58,6 +64,8 @@ fun SettingsRoot(
         },
         onOpenPinchSensitivity = onOpenPinchSensitivity,
         onOpenReminders = onOpenReminders,
+        onOpenPrayerTimes = onOpenPrayerTimes,
+        onOpenPrayerSetup = onOpenPrayerSetup,
     )
 }
 
@@ -66,9 +74,12 @@ fun SettingsScreen(
     state: Settings,
     language: AppLanguage,
     reminders: ReminderSettings,
+    prayers: PrayerSettings,
     onAction: (SettingsAction) -> Unit,
     onOpenPinchSensitivity: () -> Unit,
     onOpenReminders: () -> Unit,
+    onOpenPrayerTimes: () -> Unit,
+    onOpenPrayerSetup: () -> Unit,
 ) {
     val timeText = rememberTimeText()
     val listState = rememberTransformingLazyColumnState()
@@ -93,6 +104,23 @@ fun SettingsScreen(
                     secondaryLabel = {
                         Text(reminders.summary(timeText), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
+                )
+            }
+            item {
+                AnisCard(
+                    onClick = onOpenPrayerTimes,
+                    label = { Text(stringResource(R.string.prayer_times)) },
+                    secondaryLabel = {
+                        val city = prayers.city?.nameIn(language) ?: stringResource(R.string.prayer_no_city)
+                        Text(city, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
+                )
+            }
+            item {
+                AnisCard(
+                    onClick = onOpenPrayerSetup,
+                    label = { Text(stringResource(R.string.prayer_setup)) },
+                    secondaryLabel = { Text(prayers.methodName(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 )
             }
             item {
@@ -140,7 +168,7 @@ fun SettingsScreen(
                     StarDivider()
                 }
             }
-            listOf(R.string.credits, R.string.fonts_credit).forEach { text ->
+            listOf(R.string.credits, R.string.cities_credit, R.string.fonts_credit).forEach { text ->
                 item { Note(stringResource(text)) }
             }
         }

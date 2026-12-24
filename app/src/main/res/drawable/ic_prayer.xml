@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dome with a crescent over a doorway: the monochrome icon of the prayer time widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13.6,1.2 A2.3,2.3 0 1,0 13.6,5.2 A1.9,1.9 0 1,1 13.6,1.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,6 C13,8 18.5,9.6 18.5,14 L5.500,14 C5.500,9.600 11,8 12,6 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M4,15.200 L20,15.200 L20,22 L4,22 Z M9.700,22 L14.300,22 L14.300,19.300 C14.300,18 12.600,17.600 12,16.600 C11.400,17.600 9.700,18 9.700,19.300 Z" />
+</vector>

@@ -8,6 +8,9 @@ import dev.anis.core.di.corePresentationModule
 import dev.anis.feature.adhkar.di.adhkarDataModule
 import dev.anis.feature.adhkar.di.adhkarPresentationModule
 import dev.anis.feature.home.di.homePresentationModule
+import dev.anis.feature.prayertimes.di.prayerTimesDataModule
+import dev.anis.feature.prayertimes.di.prayerTimesPresentationModule
+import dev.anis.feature.prayertimes.di.prayerTimesWidgetModule
 import dev.anis.feature.reminders.di.remindersDataModule
 import dev.anis.feature.reminders.di.remindersPresentationModule
 import dev.anis.feature.settings.di.settingsPresentationModule
@@ -39,6 +42,9 @@ class AnisApplication : Application() {
                 settingsPresentationModule,
                 remindersDataModule,
                 remindersPresentationModule,
+                prayerTimesDataModule,
+                prayerTimesWidgetModule,
+                prayerTimesPresentationModule,
             )
         }
     }

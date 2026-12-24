@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PrayerGlyph's drawing of sunrise, for the widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M0.96,17.04 L23.04,17.04" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6.48,17.04 A5.52,5.52 0 0,1 17.52,17.04 Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.68" android:strokeLineCap="round" android:pathData="M3.84,17.04 L0.96,17.04 M6.23,11.27 L4.19,9.23 M12.00,8.88 L12.00,6.00 M17.77,11.27 L19.81,9.23 M20.16,17.04 L23.04,17.04" />
+</vector>

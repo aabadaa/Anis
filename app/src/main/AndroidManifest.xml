@@ -13,6 +13,11 @@
     <uses-permission
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
         android:maxSdkVersion="32" />
+    <!-- Only when the person taps "Use the watch's location" to set the city of the prayer times. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
 
     <application
         android:name=".AnisApplication"
@@ -49,5 +54,136 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Keeps the prayer widgets right without the app being opened: at every prayer, and after a
+             restart, an update, or a change of clock, time zone or watch language. -->
+        <receiver
+            android:name=".feature.prayertimes.widget.PrayerTimesReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".feature.prayertimes.widget.TimeLeftComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_time_left"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT,LONG_TEXT" />
+            <!-- Every 4 hours. Each update already holds the next 48. -->
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.TimeLeftGaugeComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_time_left_gauge"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="RANGED_VALUE,GOAL_PROGRESS" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.PrayerTimeComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_time_of_next"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT,LONG_TEXT,SMALL_IMAGE,ICON" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.SunTimesComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_sun_times"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="LONG_TEXT,SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.TodayComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_today"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="LONG_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.TodayPictureComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_today_picture"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SMALL_IMAGE,LARGE_IMAGE" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="14400" />
+        </service>
+
+        <service
+            android:name=".feature.prayertimes.widget.PrayerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_prayer"
+            android:label="@string/prayer_times"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="androidx.wear.tiles.PREVIEW"
+                android:resource="@drawable/tile_prayer_preview" />
+        </service>
     </application>
 </manifest>

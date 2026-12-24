@@ -82,4 +82,53 @@
         <item quantity="other">%d times</item>
     </plurals>
     <string name="save">Save</string>
+    <string name="prayer_times">Prayer times</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_day_and_city">%1$s · ⁨%2$s⁩</string>
+    <string name="prayer_setup">Prayer times setup</string>
+    <string name="prayer_no_city">Set your city</string>
+    <string name="prayer_no_city_why">The times are worked out on the watch, with no internet, for the city you choose.</string>
+    <string name="prayer_city">City</string>
+    <string name="prayer_choose_city">Choose a city</string>
+    <string name="prayer_choose_country">Choose a country</string>
+    <string name="prayer_from_list">Pick from the list</string>
+    <string name="prayer_use_location">Use the watch\'s location</string>
+    <string name="prayer_locating">Looking for your location…</string>
+    <string name="prayer_location_denied">Anis may not use the location. Pick your city from the list.</string>
+    <string name="prayer_location_off">Location is off on the watch. Turn it on, or pick your city from the list.</string>
+    <string name="prayer_location_not_found">No location came through. Try again outdoors, or pick your city from the list.</string>
+    <string name="prayer_method">Calculation method</string>
+    <string name="prayer_method_automatic">Automatic · %1$s</string>
+    <string name="prayer_method_mwl">Muslim World League</string>
+    <string name="prayer_method_umm_al_qura">Umm al-Qura</string>
+    <string name="prayer_method_egyptian">Egyptian Survey Authority</string>
+    <string name="prayer_method_karachi">Karachi University</string>
+    <string name="prayer_method_dubai">Dubai</string>
+    <string name="prayer_method_qatar">Qatar</string>
+    <string name="prayer_method_kuwait">Kuwait</string>
+    <string name="prayer_method_singapore">Singapore</string>
+    <string name="prayer_method_turkey">Turkey (Diyanet)</string>
+    <string name="prayer_method_north_america">North America (ISNA)</string>
+    <string name="prayer_method_moonsighting">Moonsighting Committee</string>
+    <string name="prayer_asr_school">Asr time</string>
+    <string name="prayer_asr_standard">Shafi, Maliki and Hanbali</string>
+    <string name="prayer_asr_hanafi">Hanafi</string>
+    <string name="prayer_time_left">Time left to prayer</string>
+    <string name="prayer_time_left_gauge">Time left, with a gauge</string>
+    <string name="prayer_time_of_next">Prayer time</string>
+    <string name="prayer_sun_times">Sunrise and sunset</string>
+    <string name="prayer_today">Today\'s prayers</string>
+    <string name="prayer_today_picture">Today\'s prayers, drawn</string>
+    <string name="prayer_next">Next prayer</string>
+    <!-- ^1 is the time left, such as 3:28, filled in by the watch face. -->
+    <string name="prayer_in" formatted="false">in ^1</string>
+    <string name="prayer_widget_choose">Choose</string>
+    <string name="prayer_widget_city">City</string>
+    <string name="prayer_widget_open">Open Anis to update</string>
+    <string name="cities_credit">Cities: GeoNames (CC BY 4.0), from the Miqat app by Hamza Ammar. Prayer times: adhan-kotlin by Batoul Apps (MIT).</string>
 </resources>

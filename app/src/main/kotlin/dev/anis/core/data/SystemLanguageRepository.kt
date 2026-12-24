@@ -43,11 +43,21 @@ class SystemLanguageRepository(private val context: Context) : LanguageRepositor
         /** Below Android 13: [base] with the chosen language. From 13 the system does this. */
         fun localized(base: Context): Context {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val locale = Locale.forLanguageTag(AppLanguage.fromTag(storedTag(base)).tag)
-            Locale.setDefault(locale)
-            val config = Configuration(base.resources.configuration).apply { setLocale(locale) }
+            Locale.setDefault(locale(base))
+            return inAppLanguage(base)
+        }
+
+        /**
+         * [base] in the chosen language on every version, Arabic before the first launch too. For
+         * the widgets, which the system can ask to draw before the app was ever opened.
+         */
+        fun inAppLanguage(base: Context): Context {
+            val config = Configuration(base.resources.configuration).apply { setLocale(locale(base)) }
             return base.createConfigurationContext(config)
         }
+
+        private fun locale(context: Context): Locale =
+            Locale.forLanguageTag(AppLanguage.fromTag(storedTag(context)).tag)
 
         private fun storedTag(context: Context): String? =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
