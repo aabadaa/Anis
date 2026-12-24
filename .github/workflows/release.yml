@@ -75,6 +75,21 @@ jobs:
           name: anis-${{ steps.version.outputs.name }}
           path: dist/
 
+      # The release notes are this version's section of CHANGELOG.md, from its
+      # "## [x.y.z]" heading up to the next one.
+      - name: Take the release notes from the changelog
+        if: github.ref_type == 'tag'
+        run: |
+          awk -v v="${{ steps.version.outputs.name }}" '
+            /^## \[/ { on = index($0, "## [" v "]") == 1; next }
+            /^\[[^]]+\]: / { next }
+            on
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [[ ! -s "$RUNNER_TEMP/notes.md" ]]; then
+            echo "::error::CHANGELOG.md has no section for ${{ steps.version.outputs.name }}."
+            exit 1
+          fi
+
       - name: Publish the GitHub Release
         if: github.ref_type == 'tag'
         env:
@@ -82,4 +97,5 @@ jobs:
         run: >
           gh release create "$GITHUB_REF_NAME" dist/*
           --title "Anis ${{ steps.version.outputs.name }}"
+          --notes-file "$RUNNER_TEMP/notes.md"
           --generate-notes
