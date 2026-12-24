@@ -134,4 +134,19 @@
     <string name="prayer_widget_city">مدينتك</string>
     <string name="prayer_widget_open">افتح أنيس للتحديث</string>
     <string name="cities_credit">المدن: GeoNames (رخصة CC BY 4.0) من تطبيق ميقات لحمزة عمار. حساب المواقيت: adhan-kotlin من Batoul Apps (رخصة MIT).</string>
+    <string name="updates">التحديثات</string>
+    <string name="update_installed">الإصدار ⁨%1$s⁩</string>
+    <string name="update_available">إصدار جديد ⁨%1$s⁩</string>
+    <string name="update_notification_text">انقر لتحديث أنيس</string>
+    <string name="update_install">حدّث الآن</string>
+    <string name="update_check">تحقق مرة أخرى</string>
+    <string name="update_checking">جارٍ البحث عن إصدار جديد…</string>
+    <string name="update_none">لديك أحدث إصدار من أنيس.</string>
+    <string name="update_check_failed">تعذّر الوصول إلى GitHub. تحقق من اتصال الساعة.</string>
+    <string name="update_keeps_data">يبقى عدّك وإعداداتك كما هي.</string>
+    <string name="update_permission_text">ليحدّث أنيس نفسه، يحتاج إلى إذنك لتثبيت التطبيقات. فعّل الإذن لأنيس ثم ارجع.</string>
+    <string name="update_allow">افتح الإعداد</string>
+    <string name="update_downloading">جارٍ التنزيل… ⁨%1$s%%⁩</string>
+    <string name="update_installing">جارٍ التثبيت. يُغلق أنيس عند الانتهاء، فافتحه بعدها من جديد.</string>
+    <string name="update_install_failed">لم يُثبَّت التحديث. يمكنك المحاولة مرة أخرى.</string>
 </resources>

@@ -20,10 +20,14 @@ import dev.anis.feature.reminders.domain.ReminderScheduler
 import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.feature.tasbih.domain.TasbihRepository
 import dev.anis.feature.tasbih.domain.TasbihState
+import dev.anis.feature.updates.domain.AppRelease
+import dev.anis.feature.updates.domain.AppVersion
+import dev.anis.feature.updates.domain.UpdateRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import java.io.IOException
 
 fun dhikr(id: Int, count: Int, period: Period = Period.BOTH) = Dhikr(id, "dhikr $id", count, period)
 
@@ -137,4 +141,18 @@ class FakePrayerWidgets : PrayerWidgets {
     override suspend fun refresh() {
         refreshes++
     }
+}
+
+class FakeUpdateRepository(var release: AppRelease? = null) : UpdateRepository {
+    var offline = false
+    private var announced: AppVersion? = null
+    override val installed = AppVersion("0.3.0")
+    override val newer = MutableStateFlow<AppVersion?>(null)
+    override suspend fun check(): AppRelease? {
+        if (offline) throw IOException()
+        newer.value = release?.version
+        return release
+    }
+    override suspend fun markAnnounced(version: AppVersion): Boolean =
+        (announced != version).also { announced = version }
 }

@@ -35,6 +35,8 @@ and let it remind you of the morning and evening adhkar.
   and all six times of the day. They're worked out on the watch with no internet, and stay right by themselves for as
   long as you like without opening Anis. Set your city under Settings → Prayer times setup, from the watch's location
   or from a list; the calculation method follows the country and can be changed ([more](#prayer-times)).
+- **Updates from the watch** (Settings → Updates): Anis looks for a new release on GitHub once a day, tells you, and
+  installs it when you tap.
 - **One dhikr at a time:** a misbaha of beads fills up to the target and the watch vibrates when it's reached,
   then moves on to the next unfinished dhikr. The session ends with *تقبّل الله*.
 - **An Islamic look made for a small round screen:** an illuminated design at night, with a black screen,
@@ -142,7 +144,9 @@ adb connect <watch-ip>:<debug-port>    # the port shown on the Wireless debuggin
 adb install anis-<version>.apk
 ```
 
-Anis then shows up in the watch's app list. To update, install the newer APK the same way; your progress stays.
+Anis then shows up in the watch's app list. From 0.4.0 on, Anis updates itself: it looks for a new release once a day
+and tells you, or open *Settings → Updates* on the watch. The first time, allow Anis to install apps when it asks.
+Installing a newer APK with `adb` works too. Your progress stays either way.
 If you once installed Anis from Android Studio, uninstall it first (`adb uninstall dev.anis`), because a debug build
 is signed with a different key. You can turn ADB and Wireless debugging off again when you're done.
 

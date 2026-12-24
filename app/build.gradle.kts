@@ -17,7 +17,7 @@ android {
         // The release workflow passes these from the tag and the run number,
         // so every GitHub release installs as an update over the one before.
         versionCode = providers.gradleProperty("anis.versionCode").orNull?.toInt() ?: 1
-        versionName = providers.gradleProperty("anis.versionName").orNull ?: "0.3.0"
+        versionName = providers.gradleProperty("anis.versionName").orNull ?: "0.4.0"
     }
 
     // The release key never lives in the repo. CI passes it in environment variables
@@ -74,6 +74,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.wear.compose.material3)
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)

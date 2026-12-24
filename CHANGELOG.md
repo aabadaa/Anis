@@ -3,6 +3,19 @@
 What changed in each release of Anis. The newest release comes first.
 Download the APK for any version from [Releases](https://github.com/aabadaa/Anis/releases).
 
+## [0.4.0] - 2026-12-24
+
+### Added
+
+- **Prayer times.** See the next prayer and the time left on your watch face, in a tile and in the app.
+  Six watch face widgets fit circles, edge gauges, curved lines and wide slots; your watch face decides
+  which ones each slot offers. The times are worked out on the watch and stay right without opening Anis.
+  Set your city in Settings → Prayer times setup, from the watch's location or a list. The calculation
+  method follows your country, and you can change it.
+- **Updates from the watch.** Anis looks for a new release on GitHub once a day and sends a notification
+  when there is one. Settings → Updates checks right away, then downloads and installs it. The first time,
+  the watch asks you to allow Anis to install apps. Your counts and settings stay.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
@@ -70,6 +83,7 @@ The first release.
 - Settings for language, vibration, moving on automatically when a dhikr is done, and the pinch.
 - Signed APK and AAB built on GitHub for each release.
 
+[0.4.0]: https://github.com/aabadaa/Anis/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/aabadaa/Anis/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/aabadaa/Anis/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/aabadaa/Anis/releases/tag/v0.1.0

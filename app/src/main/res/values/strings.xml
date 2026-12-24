@@ -131,4 +131,19 @@
     <string name="prayer_widget_city">City</string>
     <string name="prayer_widget_open">Open Anis to update</string>
     <string name="cities_credit">Cities: GeoNames (CC BY 4.0), from the Miqat app by Hamza Ammar. Prayer times: adhan-kotlin by Batoul Apps (MIT).</string>
+    <string name="updates">Updates</string>
+    <string name="update_installed">Version ⁨%1$s⁩</string>
+    <string name="update_available">New version ⁨%1$s⁩</string>
+    <string name="update_notification_text">Tap to update Anis</string>
+    <string name="update_install">Update now</string>
+    <string name="update_check">Check again</string>
+    <string name="update_checking">Checking for a new version…</string>
+    <string name="update_none">Anis is up to date.</string>
+    <string name="update_check_failed">Couldn\'t reach GitHub. Check the watch\'s connection.</string>
+    <string name="update_keeps_data">Your counts and settings stay.</string>
+    <string name="update_permission_text">To update itself, Anis needs your permission to install apps. Turn it on for Anis, then come back.</string>
+    <string name="update_allow">Open the setting</string>
+    <string name="update_downloading">Downloading… %1$s%%</string>
+    <string name="update_installing">Installing. Anis closes when it is done; open it again after that.</string>
+    <string name="update_install_failed">The update wasn\'t installed. You can try again.</string>
 </resources>

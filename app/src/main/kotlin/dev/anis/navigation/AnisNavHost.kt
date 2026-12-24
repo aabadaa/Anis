@@ -39,6 +39,7 @@ import dev.anis.feature.settings.presentation.sensitivity.PinchSensitivityRoot
 import dev.anis.feature.tasbih.presentation.buzz.TasbihBuzzRoot
 import dev.anis.feature.tasbih.presentation.counter.TasbihRoot
 import dev.anis.feature.tasbih.presentation.phrase.TasbihPhraseRoot
+import dev.anis.feature.updates.presentation.UpdateRoot
 import org.koin.androidx.compose.koinViewModel
 
 /** String routes; their arguments reach each ViewModel through its SavedStateHandle. */
@@ -51,6 +52,7 @@ private object Routes {
     const val TASBIH_BUZZ = "tasbih/buzz"
     const val SETTINGS = "settings"
     const val PINCH_SENSITIVITY = "settings/pinch"
+    const val UPDATES = "settings/updates"
     const val REMINDERS = "settings/reminders"
     const val REMINDER_TIME = "settings/reminders/time/{${ReminderNavArgs.FIELD}}"
     const val REMINDER_COUNT = "settings/reminders/count"
@@ -88,6 +90,7 @@ fun AnisApp(link: AppLink.Target? = null) {
                         navController.navigate(Routes.PRAYER_TIMES)
                         navController.navigate(Routes.PRAYER_SETUP)
                     }
+                    AppLink.Target.OpenUpdates -> navController.navigate(Routes.UPDATES)
                     null -> Unit
                 }
             }
@@ -126,6 +129,7 @@ fun AnisApp(link: AppLink.Target? = null) {
                         onOpenReminders = { navController.navigate(Routes.REMINDERS) },
                         onOpenPrayerTimes = { navController.navigate(Routes.PRAYER_TIMES) },
                         onOpenPrayerSetup = { navController.navigate(Routes.PRAYER_SETUP) },
+                        onOpenUpdates = { navController.navigate(Routes.UPDATES) },
                     )
                 }
                 composable(Routes.PRAYER_TIMES) {
@@ -161,6 +165,9 @@ fun AnisApp(link: AppLink.Target? = null) {
                 }
                 composable(Routes.REMINDER_COUNT) {
                     RandomCountRoot(onDone = { navController.popBackStack() })
+                }
+                composable(Routes.UPDATES) {
+                    UpdateRoot()
                 }
                 composable(Routes.PINCH_SENSITIVITY) {
                     PinchSensitivityRoot()

@@ -8,6 +8,7 @@ import dev.anis.testing.FakePrayerSettingsRepository
 import dev.anis.testing.FakePrayerWidgets
 import dev.anis.testing.FakeReminderRepository
 import dev.anis.testing.FakeSettingsRepository
+import dev.anis.testing.FakeUpdateRepository
 import dev.anis.testing.MainDispatcherExtension
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
@@ -28,6 +29,7 @@ class SettingsViewModelTest {
             FakeReminderRepository(),
             FakePrayerSettingsRepository(),
             widgets,
+            FakeUpdateRepository(),
         )
         assertThat(vm.language.value).isEqualTo(AppLanguage.ARABIC)
 

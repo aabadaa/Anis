@@ -11,6 +11,8 @@ import dev.anis.feature.prayertimes.domain.PrayerSettingsRepository
 import dev.anis.feature.prayertimes.domain.PrayerWidgets
 import dev.anis.feature.reminders.domain.ReminderRepository
 import dev.anis.feature.reminders.domain.ReminderSettings
+import dev.anis.feature.updates.domain.AppVersion
+import dev.anis.feature.updates.domain.UpdateRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,6 +27,7 @@ class SettingsViewModel(
     reminderRepository: ReminderRepository,
     prayerRepository: PrayerSettingsRepository,
     private val prayerWidgets: PrayerWidgets,
+    updateRepository: UpdateRepository,
 ) : ViewModel() {
 
     val state: StateFlow<Settings> =
@@ -37,6 +40,11 @@ class SettingsViewModel(
     /** For the prayer times rows: the city and the method. */
     val prayers: StateFlow<PrayerSettings> =
         prayerRepository.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PrayerSettings())
+
+    /** For the Updates row: the installed version, and a newer one if the last check found it. */
+    val installed: AppVersion = updateRepository.installed
+    val newer: StateFlow<AppVersion?> =
+        updateRepository.newer.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _language = MutableStateFlow(languageRepository.language)
     val language: StateFlow<AppLanguage> = _language.asStateFlow()

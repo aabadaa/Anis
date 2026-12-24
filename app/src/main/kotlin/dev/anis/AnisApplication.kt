@@ -16,6 +16,9 @@ import dev.anis.feature.reminders.di.remindersPresentationModule
 import dev.anis.feature.settings.di.settingsPresentationModule
 import dev.anis.feature.tasbih.di.tasbihDataModule
 import dev.anis.feature.tasbih.di.tasbihPresentationModule
+import dev.anis.feature.updates.data.UpdateCheckWorker
+import dev.anis.feature.updates.di.updatesDataModule
+import dev.anis.feature.updates.di.updatesPresentationModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -45,7 +48,10 @@ class AnisApplication : Application() {
                 prayerTimesDataModule,
                 prayerTimesWidgetModule,
                 prayerTimesPresentationModule,
+                updatesDataModule,
+                updatesPresentationModule,
             )
         }
+        UpdateCheckWorker.schedule(this)
     }
 }

@@ -34,6 +34,7 @@ import dev.anis.feature.prayertimes.domain.PrayerSettings
 import dev.anis.feature.prayertimes.presentation.setup.methodName
 import dev.anis.feature.reminders.domain.ReminderSettings
 import dev.anis.feature.reminders.presentation.rememberTimeText
+import dev.anis.feature.updates.domain.AppVersion
 import java.time.LocalTime
 import org.koin.androidx.compose.koinViewModel
 
@@ -43,18 +44,22 @@ fun SettingsRoot(
     onOpenReminders: () -> Unit,
     onOpenPrayerTimes: () -> Unit,
     onOpenPrayerSetup: () -> Unit,
+    onOpenUpdates: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
     val language by viewModel.language.collectAsStateWithLifecycle()
     val reminders by viewModel.reminders.collectAsStateWithLifecycle()
     val prayers by viewModel.prayers.collectAsStateWithLifecycle()
+    val newer by viewModel.newer.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     SettingsScreen(
         state = settings,
         language = language,
         reminders = reminders,
         prayers = prayers,
+        installed = viewModel.installed,
+        newer = newer,
         onAction = { action ->
             viewModel.onAction(action)
             // From Android 13 the system recreates the activity for a new language.
@@ -66,6 +71,7 @@ fun SettingsRoot(
         onOpenReminders = onOpenReminders,
         onOpenPrayerTimes = onOpenPrayerTimes,
         onOpenPrayerSetup = onOpenPrayerSetup,
+        onOpenUpdates = onOpenUpdates,
     )
 }
 
@@ -75,11 +81,14 @@ fun SettingsScreen(
     language: AppLanguage,
     reminders: ReminderSettings,
     prayers: PrayerSettings,
+    installed: AppVersion,
+    newer: AppVersion?,
     onAction: (SettingsAction) -> Unit,
     onOpenPinchSensitivity: () -> Unit,
     onOpenReminders: () -> Unit,
     onOpenPrayerTimes: () -> Unit,
     onOpenPrayerSetup: () -> Unit,
+    onOpenUpdates: () -> Unit,
 ) {
     val timeText = rememberTimeText()
     val listState = rememberTransformingLazyColumnState()
@@ -157,6 +166,22 @@ fun SettingsScreen(
                     label = { Text(stringResource(R.string.pinch_sensitivity)) },
                     secondaryLabel = {
                         Text(stringResource(R.string.pinch_sensitivity_value, localizedNumber(state.pinchSensitivity)))
+                    },
+                )
+            }
+            item {
+                AnisCard(
+                    onClick = onOpenUpdates,
+                    chosen = newer != null,
+                    label = { Text(stringResource(R.string.updates)) },
+                    secondaryLabel = {
+                        Text(
+                            if (newer != null) {
+                                stringResource(R.string.update_available, newer.name)
+                            } else {
+                                stringResource(R.string.update_installed, installed.name)
+                            },
+                        )
                     },
                 )
             }
