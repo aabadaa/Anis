@@ -23,6 +23,7 @@ import dev.anis.feature.tasbih.domain.TasbihState
 import dev.anis.feature.updates.domain.AppRelease
 import dev.anis.feature.updates.domain.AppVersion
 import dev.anis.feature.updates.domain.UpdateRepository
+import dev.anis.feature.updates.domain.VersionNotes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -145,6 +146,7 @@ class FakePrayerWidgets : PrayerWidgets {
 
 class FakeUpdateRepository(var release: AppRelease? = null) : UpdateRepository {
     var offline = false
+    var notes = emptyList<VersionNotes>()
     private var announced: AppVersion? = null
     override val installed = AppVersion("0.3.0")
     override val newer = MutableStateFlow<AppVersion?>(null)
@@ -153,6 +155,7 @@ class FakeUpdateRepository(var release: AppRelease? = null) : UpdateRepository {
         newer.value = release?.version
         return release
     }
+    override suspend fun whatsNew(release: AppRelease): List<VersionNotes> = notes
     override suspend fun markAnnounced(version: AppVersion): Boolean =
         (announced != version).also { announced = version }
 }

@@ -90,6 +90,16 @@ jobs:
             exit 1
           fi
 
+      # The Updates screen on the watch shows these lines, in both languages.
+      - name: Check the short notes for the watch
+        if: github.ref_type == 'tag'
+        run: |
+          if ! jq -e --arg v "${{ steps.version.outputs.name }}" \
+              '.[$v] | (.ar | length > 0) and (.en | length > 0)' whats-new.json; then
+            echo "::error::whats-new.json has no Arabic and English lines for ${{ steps.version.outputs.name }}."
+            exit 1
+          fi
+
       - name: Publish the GitHub Release
         if: github.ref_type == 'tag'
         env:

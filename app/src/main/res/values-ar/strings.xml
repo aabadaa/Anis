@@ -146,7 +146,9 @@
     <string name="update_keeps_data">يبقى عدّك وإعداداتك كما هي.</string>
     <string name="update_permission_text">ليحدّث أنيس نفسه، يحتاج إلى إذنك لتثبيت التطبيقات. فعّل الإذن لأنيس ثم ارجع.</string>
     <string name="update_allow">افتح الإعداد</string>
-    <string name="update_downloading">جارٍ التنزيل… ⁨%1$s%%⁩</string>
+    <string name="update_downloading">جارٍ التنزيل…</string>
+    <string name="update_percent">⁦%1$s%%⁩</string>
+    <string name="whats_new">ما الجديد</string>
     <string name="update_installing">جارٍ التثبيت. يُغلق أنيس عند الانتهاء، فافتحه بعدها من جديد.</string>
     <string name="update_install_failed">لم يُثبَّت التحديث. يمكنك المحاولة مرة أخرى.</string>
 </resources>

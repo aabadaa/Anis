@@ -1,7 +1,9 @@
 package dev.anis.feature.updates.data
 
+import dev.anis.core.domain.AppLanguage
 import dev.anis.feature.updates.domain.AppRelease
 import dev.anis.feature.updates.domain.AppVersion
+import dev.anis.feature.updates.domain.VersionNotes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
@@ -16,13 +18,19 @@ import java.net.URL
 class GitHubReleases {
 
     /** Null when the latest release has no APK. */
-    suspend fun latest(): AppRelease? = withContext(Dispatchers.IO) {
-        val connection = openGitHub(LATEST_URL)
+    suspend fun latest(): AppRelease? = parseRelease(read(LATEST_URL))
+
+    /** The short notes of every version up to [version], as kept in the repository at its tag. */
+    suspend fun notes(version: AppVersion, language: AppLanguage): List<VersionNotes> =
+        parseNotes(read("$RAW_URL/v${version.name}/whats-new.json"), language)
+
+    private suspend fun read(url: String): String = withContext(Dispatchers.IO) {
+        val connection = openGitHub(url)
         try {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                 throw IOException("GitHub answered ${connection.responseCode}")
             }
-            parseRelease(connection.inputStream.bufferedReader().use { it.readText() })
+            connection.inputStream.bufferedReader().use { it.readText() }
         } finally {
             connection.disconnect()
         }
@@ -30,6 +38,7 @@ class GitHubReleases {
 
     private companion object {
         const val LATEST_URL = "https://api.github.com/repos/aabadaa/Anis/releases/latest"
+        const val RAW_URL = "https://raw.githubusercontent.com/aabadaa/Anis"
     }
 }
 
@@ -57,6 +66,20 @@ internal fun parseRelease(body: String): AppRelease? {
         sha256 = apk.digest?.takeIf { it.startsWith("sha256:") }?.removePrefix("sha256:"),
     )
 }
+
+internal fun parseNotes(body: String, language: AppLanguage): List<VersionNotes> {
+    val notes = try {
+        json.decodeFromString<Map<String, NotesDto>>(body)
+    } catch (e: SerializationException) {
+        throw IOException("Unexpected notes from GitHub", e)
+    }
+    return notes.map { (version, lines) ->
+        VersionNotes(AppVersion(version), if (language == AppLanguage.ARABIC) lines.ar else lines.en)
+    }
+}
+
+@Serializable
+private data class NotesDto(val ar: List<String>, val en: List<String>)
 
 @Serializable
 private data class ReleaseDto(

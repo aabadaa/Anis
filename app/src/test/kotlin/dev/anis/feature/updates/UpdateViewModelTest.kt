@@ -6,6 +6,7 @@ import assertk.assertions.isEqualTo
 import dev.anis.feature.updates.domain.AppRelease
 import dev.anis.feature.updates.domain.AppVersion
 import dev.anis.feature.updates.domain.UpdateInstaller
+import dev.anis.feature.updates.domain.VersionNotes
 import dev.anis.feature.updates.presentation.UpdateAction
 import dev.anis.feature.updates.presentation.UpdateStep
 import dev.anis.feature.updates.presentation.UpdateViewModel
@@ -33,6 +34,12 @@ class UpdateViewModelTest {
     @Test
     fun `finds a new version when the screen opens`() {
         assertThat(viewModel().step).isEqualTo(UpdateStep.Available(next))
+    }
+
+    @Test
+    fun `shows what is new when it finds a new version`() {
+        repository.notes = listOf(VersionNotes(next, listOf("Updates from the watch")))
+        assertThat(viewModel().state.value.whatsNew).isEqualTo(repository.notes)
     }
 
     @Test

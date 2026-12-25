@@ -143,7 +143,9 @@
     <string name="update_keeps_data">Your counts and settings stay.</string>
     <string name="update_permission_text">To update itself, Anis needs your permission to install apps. Turn it on for Anis, then come back.</string>
     <string name="update_allow">Open the setting</string>
-    <string name="update_downloading">Downloading… %1$s%%</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_percent">⁦%1$s%%⁩</string>
+    <string name="whats_new">What\'s new</string>
     <string name="update_installing">Installing. Anis closes when it is done; open it again after that.</string>
     <string name="update_install_failed">The update wasn\'t installed. You can try again.</string>
 </resources>

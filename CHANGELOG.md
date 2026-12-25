@@ -3,6 +3,15 @@
 What changed in each release of Anis. The newest release comes first.
 Download the APK for any version from [Releases](https://github.com/aabadaa/Anis/releases).
 
+## [Unreleased]
+
+### Added
+
+- **A ring for the download.** While an update downloads, misbaha beads fill round the edge of the
+  screen, with the percent in the middle.
+- **What's new on the watch.** Settings → Updates lists what is new in every version since the one you
+  have, in the app's language.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added

@@ -52,6 +52,10 @@ class UpdateViewModel(
                 UpdateStep.CheckFailed
             }
             show(step)
+            release?.let { found ->
+                val notes = repository.whatsNew(found)
+                _state.update { it.copy(whatsNew = notes) }
+            }
         }
     }
 

@@ -1,10 +1,13 @@
 package dev.anis.feature.updates.presentation
 
 import dev.anis.feature.updates.domain.AppVersion
+import dev.anis.feature.updates.domain.VersionNotes
 
 data class UpdateState(
     val installed: AppVersion,
     val step: UpdateStep = UpdateStep.Checking,
+    /** What is new in each version after the installed one; empty until it is read. */
+    val whatsNew: List<VersionNotes> = emptyList(),
 )
 
 sealed interface UpdateStep {
