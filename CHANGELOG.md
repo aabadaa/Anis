@@ -3,7 +3,7 @@
 What changed in each release of Anis. The newest release comes first.
 Download the APK for any version from [Releases](https://github.com/aabadaa/Anis/releases).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-25
 
 ### Added
 
@@ -92,6 +92,7 @@ The first release.
 - Settings for language, vibration, moving on automatically when a dhikr is done, and the pinch.
 - Signed APK and AAB built on GitHub for each release.
 
+[0.5.0]: https://github.com/aabadaa/Anis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/aabadaa/Anis/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/aabadaa/Anis/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/aabadaa/Anis/compare/v0.1.0...v0.2.0
