@@ -3,6 +3,13 @@
 What changed in each release of Anis. The newest release comes first.
 Download the APK for any version from [Releases](https://github.com/aabadaa/Anis/releases).
 
+## [Unreleased]
+
+### Changed
+
+- **New morning and evening adhkar.** The morning session now has 43 adhkar in a new order with new repeat
+  counts, and the evening session is the same list in its evening wording.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added

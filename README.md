@@ -25,7 +25,7 @@ and let it remind you of the morning and evening adhkar.
 - **A misbaha hub for a home screen:** the tasbih, morning and evening adhkar sit in three circles, with today's
   progress in a ring of beads round the edge and the weekday and Hijri date under the clock. Turn the bezel to
   bring the next circle to the middle, and tap the middle one to open it.
-- **Morning and evening adhkar** (أذكار الصباح والمساء) from *Hisn al-Muslim*, each with its repeat count.
+- **Morning and evening adhkar** (أذكار الصباح والمساء) each with its repeat count: 43 for the morning, and the same list in its evening wording.
   Today's progress is saved and starts again on a new day.
 - **Reminders** (Settings → Reminders): a notification at a time you set for the morning and the evening adhkar
   (skipped when they're already done), and a dhikr at random times, 1 to 10 a day within the hours you choose.
@@ -218,7 +218,7 @@ If `get-supported-actions` returns nothing on a Galaxy Watch, that watch doesn't
 
 ```
 app/src/main/
-├── assets/adhkar.json               adhkar text and counts (built by scripts/build_adhkar_asset.py)
+├── assets/adhkar.json               adhkar text and counts, in the order they are shown
 ├── assets/cities.tsv                cities for the prayer times (built by scripts/build_cities_asset.py)
 └── kotlin/dev/anis/
     ├── AnisApplication.kt           starts Koin with every module
@@ -241,7 +241,6 @@ app/src/main/
 app/src/test/                        unit tests (JUnit 5, AssertK, Turbine, fakes)
 openspec/                            behaviour specs and change proposals (OpenSpec)
 scripts/
-├── build_adhkar_asset.py            rebuilds adhkar.json from the source dataset
 ├── build_cities_asset.py            rebuilds cities.tsv from Miqat's GeoNames cities
 └── draw_icons.py                    redraws the launcher and notification icons
 ```
@@ -320,18 +319,16 @@ variables above override these. Without a keystore, the release build comes out 
 
 ## Contributing
 
-Issues and pull requests are welcome. To fix the text of a dhikr, please send the fix upstream to the
-[Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB), then rebuild the asset:
-
-```sh
-python3 scripts/build_adhkar_asset.py path/to/ar.json path/to/en.json app/src/main/assets/adhkar.json
-```
+Issues and pull requests are welcome. To fix the text of a dhikr, edit
+[`app/src/main/assets/adhkar.json`](app/src/main/assets/adhkar.json). A dhikr whose wording changes in the evening has a
+`MORNING` and an `EVENING` entry; the rest are `BOTH`. Counts are saved by `id`, so give a new dhikr an unused one.
 
 ## Credits
 
-- Adhkar text and counts: [Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB)
-  by Seen Arabic, MIT license (copy in [`app/src/main/assets/adhkar-LICENSE.txt`](app/src/main/assets/adhkar-LICENSE.txt)).
-  Sourced from *Hisn al-Muslim* by Sheikh Sa'id bin Ali bin Wahf Al-Qahtani.
+- Adhkar: a personal list of morning adhkar and its evening form. The vowelled text of some of them follows the
+  [Morning and Evening Adhkar DB](https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB) by Seen Arabic, MIT license
+  (copy in [`app/src/main/assets/adhkar-LICENSE.txt`](app/src/main/assets/adhkar-LICENSE.txt)).
+- Quran text: [Tanzil Project](https://tanzil.net) (simple text), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Prayer times: [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin) by Batoul Apps, MIT license.
 - Cities: [GeoNames](https://www.geonames.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), taken from
   [Miqat](https://github.com/HamzaSamirAmmar/miqat) by Hamza Ammar (MIT) and trimmed for the watch

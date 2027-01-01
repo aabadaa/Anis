@@ -30,7 +30,7 @@
     <string name="pinch_lighter">ضغطة أخف</string>
     <string name="pinch_test_single">اضغط مرة للتجربة</string>
     <string name="pinch_test_double">اضغط مرتين للتجربة</string>
-    <string name="credits">نصوص الأذكار: قاعدة بيانات أذكار الصباح والمساء من Seen Arabic (رخصة MIT).</string>
+    <string name="credits">نصوص الأذكار: بعضها من قاعدة بيانات أذكار الصباح والمساء من Seen Arabic (رخصة MIT). نص القرآن: مشروع تنزيل tanzil.net (رخصة CC BY 3.0).</string>
     <string name="choose_dhikr">اختر الذكر</string>
     <string name="buzz_title">اهتزاز كل</string>
     <string name="buzz_every_format">كل %1$d</string>

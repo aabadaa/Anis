@@ -4,7 +4,7 @@ import dev.anis.feature.adhkar.domain.Dhikr
 import dev.anis.feature.adhkar.domain.Period
 import kotlinx.serialization.Serializable
 
-/** One entry of assets/adhkar.json (built by scripts/build_adhkar_asset.py). */
+/** One entry of assets/adhkar.json. Counts are saved by id, so an id is never reused for another dhikr. */
 @Serializable
 data class DhikrDto(
     val id: Int,

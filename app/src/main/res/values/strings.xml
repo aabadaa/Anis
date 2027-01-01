@@ -32,7 +32,7 @@
     <string name="pinch_lighter">Lighter pinch</string>
     <string name="pinch_test_single">Pinch once to test</string>
     <string name="pinch_test_double">Double pinch to test</string>
-    <string name="credits">Adhkar text: Morning and Evening Adhkar DB by Seen Arabic (MIT).</string>
+    <string name="credits">Adhkar text: in part from Morning and Evening Adhkar DB by Seen Arabic (MIT). Quran text: Tanzil Project, tanzil.net (CC BY 3.0).</string>
     <string name="choose_dhikr">Choose a dhikr</string>
     <string name="buzz_title">Buzz every</string>
     <string name="buzz_every_format">Every %1$d</string>
