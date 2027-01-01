@@ -3,12 +3,13 @@
 What changed in each release of Anis. The newest release comes first.
 Download the APK for any version from [Releases](https://github.com/aabadaa/Anis/releases).
 
-## [Unreleased]
+## [0.6.0] - 2027-01-01
 
 ### Changed
 
 - **New morning and evening adhkar.** The morning session now has 43 adhkar in a new order with new repeat
-  counts, and the evening session is the same list in its evening wording.
+  counts, and the evening session is the same list in its evening wording. Morning and evening
+  counts from before the update start again at 0.
 
 ## [0.5.0] - 2026-12-25
 
@@ -99,6 +100,7 @@ The first release.
 - Settings for language, vibration, moving on automatically when a dhikr is done, and the pinch.
 - Signed APK and AAB built on GitHub for each release.
 
+[0.6.0]: https://github.com/aabadaa/Anis/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/aabadaa/Anis/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/aabadaa/Anis/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/aabadaa/Anis/compare/v0.2.0...v0.3.0

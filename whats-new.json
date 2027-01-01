@@ -1,4 +1,8 @@
 {
+  "0.6.0": {
+    "ar": ["أذكار جديدة للصباح والمساء"],
+    "en": ["New morning and evening adhkar"]
+  },
   "0.5.0": {
     "ar": ["حلقة التنزيل حول الشاشة", "ما الجديد في كل إصدار"],
     "en": ["Download progress round the screen", "What's new in each version"]
